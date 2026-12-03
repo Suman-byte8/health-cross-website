@@ -34,6 +34,7 @@ export const specialties = [
   { id: "cardiology", label: "Cardiology" },
   { id: "nephrology", label: "Nephrology" },
   { id: "gastroenterology", label: "Gastroenterology" },
+  { id: "orthopedics", label: "Orthopedic Surgery", aliases: ["orthopaedics", "orthopedic", "orthopaedic", "bone", "joint"] },
   { id: "dentistry", label: "Dentistry", aliases: ["dental"] },
   { id: "pediatrics", label: "Pediatrics", aliases: ["paediatrics", "paediatrician"] },
   {
@@ -115,6 +116,12 @@ export const doctors = [
   { name: "Dr. Kity Sarkar", specialty: "nephrology", designation: "Nephrologist" },
   { name: "Dr. Anirban Palit", specialty: "nephrology", designation: "Nephrologist" },
   { name: "Dr. Shahid Aziz", specialty: "gastroenterology", designation: "Gastroenterologist" },
+  {
+    name: "DR. Arka Chatterjee",
+    specialty: "orthopedics",
+    designation: "Orthopedic surgeon",
+    qualifications: ["M.S(Orthopedics)"],
+  },
   { name: "Dr. Neha Shabnam", specialty: "dentistry", designation: "Consultant Dentist" },
   { name: "Dr. Priyadarshini Sannigrahi", specialty: "pediatrics", designation: "Pediatrician" },
   {
