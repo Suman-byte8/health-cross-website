@@ -154,84 +154,102 @@ export const statsData = [
   { value: "3+", label: "Years excellence" },
 ];
 
+// `slug` is the service's own URL: /services/<slug> opens the Services page
+// and scrolls to that card in the grid. Keep slugs stable once live.
 export const serviceGridData = [
   {
     icon: Stethoscope,
+    slug: "doctor-home-visit",
     title: "Doctor Home Visit",
     desc: "Medical consultation at your doorstep.",
   },
   {
     icon: HeartPulse,
+    slug: "nursing-care",
     title: "24×7 Nursing Care",
     desc: "Round-the-clock professional nursing support.",
   },
   {
     icon: UserCog,
+    slug: "medical-attendant",
     title: "24×7 Medical Attendant",
     desc: "Continuous care by trained medical staff.",
   },
   {
     icon: Wind,
+    slug: "portable-oxygen-support",
     title: "Portable Oxygen Support",
     desc: "Oxygen therapy anywhere, anytime.",
   },
   {
     icon: Airplay,
+    slug: "cpap-bipap-ventilation",
     title: "CPAP / BiPAP & Ventilation",
     desc: "Advanced breathing assistance for critical care.",
   },
   {
     icon: Activity,
+    slug: "critical-care-technologist",
     title: "24×7 Critical Care Technologist",
     desc: "Expert critical care monitoring round the clock.",
   },
   {
     icon: Heart,
+    slug: "ecg-holter-at-home",
     title: "ECG & Holter at Home",
     desc: "Convenient heart monitoring from your home.",
   },
   {
     icon: Scan,
+    slug: "ncv-emg",
     title: "NCV / EMG",
     desc: "Fast and accurate nerve and muscle testing at home.",
   },
   {
     icon: Brain,
+    slug: "eeg",
     title: "EEG",
     desc: "Safe and accurate brain wave monitoring at home.",
   },
   {
     icon: Droplets,
+    slug: "uroflowmetry",
     title: "Uroflowmetry",
     desc: "Quick and simple urinary flow testing at home.",
   },
   {
     icon: TestTube,
+    slug: "home-blood-collection",
     title: "Home Blood Collection",
     desc: "Hassle-free blood tests done at your home.",
   },
   {
     icon: Bed,
+    slug: "hospital-bed-support",
     title: "Hospital Bed Support",
     desc: "Easy and reliable hospital bed setup at home.",
   },
   {
     icon: PersonStanding,
+    slug: "physiotherapy",
     title: "Physiotherapy",
     desc: "Expert therapy to improve mobility and recovery at home.",
   },
   {
     icon: Ambulance,
+    slug: "ambulance-service",
     title: "Ambulance Service",
     desc: "Quick and safe patient transport.",
   },
   {
     icon: Scan,
+    slug: "portable-x-ray",
     title: "Portable X-Ray",
     desc: "Home X-ray service for quick and accurate diagnosis.",
   },
   {
     icon: Syringe,
+    slug: "injection-pushing",
     title: "Injection Pushing",
     desc: "Safe and sterile injections at home by professionals.",
   },
