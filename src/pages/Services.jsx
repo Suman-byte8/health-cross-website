@@ -1,18 +1,41 @@
+import { useEffect } from "react";
 import { Navigate, useParams } from "react-router-dom";
 import CareServicesSection from "../components/home/CareServicesSection";
 import ServicesGrid from "../components/home/ServicesGrid";
 import Seo from "../components/common/Seo";
 import PageHeader from "../components/common/PageHeader";
-import { legacyServiceSlugs, serviceGridData } from "../data/homeData";
+import {
+  legacyServiceSlugs,
+  serviceCardsData,
+  serviceGridData,
+} from "../data/homeData";
+
+// Every service with its own URL: the top care cards and the grid cards.
+const findService = (slug) => {
+  const card = serviceCardsData.find((s) => s.slug === slug);
+  if (card) return { slug, title: card.title, desc: card.description };
+  const item = serviceGridData.find((s) => s.slug === slug);
+  return item ? { slug, title: item.title, desc: item.desc } : null;
+};
 
 // Rendered for both /services and /services/:serviceSlug. A service URL
-// (e.g. /services/doctor-home-visit) shows this same page and scrolls to that
-// service's card in the grid; an unknown slug falls back to the grid.
+// (e.g. /services/doctor-home-visit) shows this same page, scrolls to that
+// service's card and highlights it; an unknown slug falls back to the grid.
 export default function Services() {
   const { serviceSlug } = useParams();
-  const service = serviceSlug
-    ? serviceGridData.find((s) => s.slug === serviceSlug)
-    : null;
+  const service = serviceSlug ? findService(serviceSlug) : null;
+  const activeSlug = service?.slug;
+
+  useEffect(() => {
+    if (!activeSlug) return;
+    // Wait a frame so the route-change scroll-to-top runs first.
+    const frame = requestAnimationFrame(() => {
+      document
+        .getElementById(`service-${activeSlug}`)
+        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [activeSlug]);
 
   if (serviceSlug && legacyServiceSlugs[serviceSlug]) {
     return <Navigate to={`/services/${legacyServiceSlugs[serviceSlug]}`} replace />;
@@ -42,8 +65,8 @@ export default function Services() {
         description="Elder care, critical care, physiotherapy, nursing, diagnostics and more, delivered at your doorstep."
         crumbs={[{ label: "Our Services" }]}
       />
-      <CareServicesSection />
-      <ServicesGrid activeSlug={service?.slug} />
+      <CareServicesSection activeSlug={activeSlug} />
+      <ServicesGrid activeSlug={activeSlug} />
     </div>
   );
 }

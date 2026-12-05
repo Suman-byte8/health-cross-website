@@ -19,6 +19,7 @@ import {
   PersonStanding,
   Phone,
   Scan,
+  Siren,
   SlidersHorizontal,
   Stethoscope,
   Syringe,
@@ -48,8 +49,11 @@ export const benefitsData = [
   },
 ];
 
+// The top "Care services" cards on /services. `slug` gives each its own URL
+// (/services/<slug>), like serviceGridData below; slugs must not clash.
 export const serviceCardsData = [
   {
+    slug: "elder-care-at-home",
     image:serviceImg1,
     badge: "Elder Care",
     title: "Elder Care at Home",
@@ -59,6 +63,7 @@ export const serviceCardsData = [
     highlights: ["Daily living assistance", "Medication support", "Companionship for seniors"],
   },
   {
+    slug: "critical-care-setup",
     image:serviceImg2,
     badge: "Critical Care",
     title: "Critical Care Setup",
@@ -68,6 +73,7 @@ export const serviceCardsData = [
     highlights: ["Continuous monitoring", "Ventilator support", "Specialist nurses"],
   },
   {
+    slug: "physiotherapy-at-home",
     image:serviceImg3,
     badge: "Physiotherapy",
     title: "Physiotherapy at Home",
@@ -163,6 +169,12 @@ export const serviceGridData = [
     slug: "doctor-home-visit",
     title: "Doctor Home Visit",
     desc: "Medical consultation at your doorstep.",
+  },
+  {
+    icon: Siren,
+    slug: "emergency-home-care",
+    title: "24×7 Emergency Home Care",
+    desc: "Rapid medical response at home, any hour of the day or night.",
   },
   {
     icon: HeartPulse,

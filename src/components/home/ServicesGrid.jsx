@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { serviceGridData } from "../../data/homeData";
 import SectionHeading from "../common/SectionHeading";
@@ -25,19 +24,8 @@ const ContactLink = () => (
 );
 
 // `activeSlug` comes from a service URL (/services/<slug>): that card is
-// scrolled into view and highlighted.
+// highlighted (the Services page scrolls it into view).
 const ServicesGrid = ({ activeSlug }) => {
-  useEffect(() => {
-    if (!activeSlug) return;
-    // Wait a frame so the route-change scroll-to-top runs first.
-    const frame = requestAnimationFrame(() => {
-      document
-        .getElementById(`service-${activeSlug}`)
-        ?.scrollIntoView({ behavior: "smooth", block: "center" });
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [activeSlug]);
-
   return (
     <section id="services-grid" className="scroll-mt-24 bg-white py-10 lg:py-12">
       <div className="mx-auto max-w-[1180px] px-4 sm:px-6">

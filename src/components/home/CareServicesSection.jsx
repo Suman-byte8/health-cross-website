@@ -3,7 +3,9 @@ import { ArrowRight, Check } from "lucide-react";
 import { serviceCardsData, serviceGridData } from "../../data/homeData";
 import SectionHeading from "../common/SectionHeading";
 
-const CareServicesSection = () => {
+// `activeSlug` comes from a service URL (/services/<slug>): that card is
+// highlighted (the Services page scrolls it into view).
+const CareServicesSection = ({ activeSlug }) => {
   return (
     <section id="care-services" className="bg-[#f4f8f6] py-10 lg:py-12">
       <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
@@ -16,10 +18,17 @@ const CareServicesSection = () => {
         <div className="mx-auto mt-8 grid max-w-[380px] gap-5 md:max-w-[960px] md:grid-cols-3">
           {serviceCardsData.map((card) => {
             const BadgeIcon = card.icon;
+            const isActive = card.slug === activeSlug;
             return (
               <article
-                key={card.title}
-                className="group flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition hover:-translate-y-1.5 hover:shadow-xl"
+                key={card.slug}
+                id={`service-${card.slug}`}
+                aria-current={isActive ? "true" : undefined}
+                className={`group flex flex-col overflow-hidden rounded-xl border bg-white shadow-sm transition hover:-translate-y-1.5 hover:shadow-xl ${
+                  isActive
+                    ? "border-[#0d7055] ring-2 ring-[#0d7055]/30 shadow-xl"
+                    : "border-gray-200"
+                }`}
               >
                 {/* 7:8 frame sits between the photos' own ratios (≈0.80–0.91),
                     so object-cover shows nearly the whole image. The badge is
