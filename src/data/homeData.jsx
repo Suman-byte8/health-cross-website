@@ -8,6 +8,7 @@ import {
   Airplay,
   Bed,
   Brain,
+  BriefcaseMedical,
   ClipboardList,
   Clock3,
   Droplets,
@@ -247,10 +248,45 @@ export const serviceGridData = [
     title: "Portable X-Ray",
     desc: "Home X-ray service for quick and accurate diagnosis.",
   },
+  // Services with `subServices` are categories: the Services page shows them
+  // as wider cards listing every procedure they cover.
+  {
+    icon: BriefcaseMedical,
+    slug: "medical-procedures",
+    title: "Medical Procedures",
+    desc: "Clinical procedures performed safely at home by trained professionals.",
+    subServices: [
+      "Urinary Catheterization",
+      "Ryle's Tube Insertion",
+      "Central Venous Line",
+      "I.V. Cannulation",
+      "Surgical Dressing",
+      "Wound Repair (Suturing / Stapling)",
+      "Tracheostomy Care",
+      "Colostomy Care",
+      "Chest Drain Care",
+      "Abdominal Paracentesis (Ascitic Fluid Tapping)",
+      "Thoracic Paracentesis (Pleural Fluid Tapping)",
+    ],
+  },
   {
     icon: Syringe,
-    slug: "injection-pushing",
-    title: "Injection Pushing",
-    desc: "Safe and sterile injections at home by professionals.",
+    slug: "drug-administration",
+    title: "Drug Administration",
+    desc: "Injections, infusions and transfusions given safely at home.",
+    subServices: [
+      "I.V. or I.M. Injection",
+      "I.V. Antibiotics",
+      "I.V. 20% Albumin Infusion",
+      "Blood Transfusion",
+      "Erythropoietin Injection",
+      "I.V. Iron Injection",
+      "I.V. Normal Saline or Dextrose Infusion",
+    ],
   },
 ];
+
+// Old service URLs that moved: /services/<old> redirects to /services/<new>.
+export const legacyServiceSlugs = {
+  "injection-pushing": "drug-administration",
+};

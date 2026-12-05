@@ -3,7 +3,7 @@ import CareServicesSection from "../components/home/CareServicesSection";
 import ServicesGrid from "../components/home/ServicesGrid";
 import Seo from "../components/common/Seo";
 import PageHeader from "../components/common/PageHeader";
-import { serviceGridData } from "../data/homeData";
+import { legacyServiceSlugs, serviceGridData } from "../data/homeData";
 
 // Rendered for both /services and /services/:serviceSlug. A service URL
 // (e.g. /services/doctor-home-visit) shows this same page and scrolls to that
@@ -13,6 +13,10 @@ export default function Services() {
   const service = serviceSlug
     ? serviceGridData.find((s) => s.slug === serviceSlug)
     : null;
+
+  if (serviceSlug && legacyServiceSlugs[serviceSlug]) {
+    return <Navigate to={`/services/${legacyServiceSlugs[serviceSlug]}`} replace />;
+  }
 
   if (serviceSlug && !service) {
     return <Navigate to="/services#services-grid" replace />;

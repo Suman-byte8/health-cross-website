@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Check } from "lucide-react";
-import { serviceCardsData } from "../../data/homeData";
+import { serviceCardsData, serviceGridData } from "../../data/homeData";
 import SectionHeading from "../common/SectionHeading";
 
 const CareServicesSection = () => {
@@ -69,7 +69,7 @@ const CareServicesSection = () => {
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-[#0d7055]/25 bg-[#f4f8f6] px-5 py-4">
           <p className="text-sm text-[#1a1a1a]/70">
-            Looking for something specific? We offer 16 home healthcare services in total.
+            Looking for something specific? We offer {serviceGridData.length} home healthcare services in total.
           </p>
           <a
             href="#services-grid"

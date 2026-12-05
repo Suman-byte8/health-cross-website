@@ -6,7 +6,7 @@ import SectionHeading from "../common/SectionHeading";
 const QuickServicesSection = () => (
   <section className="bg-white py-10 lg:py-12">
     <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
-      <SectionHeading eyebrow="16 HOME SERVICES" title="Everything you need, at home" />
+      <SectionHeading eyebrow={`${serviceGridData.length} HOME SERVICES`} title="Everything you need, at home" />
       <div className="mt-8 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-8">
         {serviceGridData.map(({ icon: Icon, title }) => (
           <Link
