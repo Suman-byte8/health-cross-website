@@ -12,7 +12,7 @@ const CareServicesSection = ({ activeSlug }) => {
         <SectionHeading
           eyebrow="CARE SERVICES"
           title="Care built around home"
-          subtitle="Three focused programs, each delivered by trained clinicians and coordinated through a single point of contact."
+          subtitle="Three focused home health care programs, each delivered by trained clinicians and coordinated through a single point of contact."
         />
 
         <div className="mx-auto mt-8 grid max-w-[380px] gap-5 md:max-w-[960px] md:grid-cols-3">
@@ -36,7 +36,7 @@ const CareServicesSection = ({ activeSlug }) => {
                 <div className="relative aspect-[7/8] w-full overflow-hidden bg-[#f4f8f6]">
                   <img
                     src={card.image}
-                    alt={card.badge}
+                    alt={`${card.title} by Health Cross home health care, Kolkata`}
                     loading="lazy"
                     className="h-full w-full object-cover object-center transition duration-700 group-hover:scale-[1.03]"
                   />

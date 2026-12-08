@@ -4,6 +4,8 @@ import CareServicesSection from "../components/home/CareServicesSection";
 import ServicesGrid from "../components/home/ServicesGrid";
 import Seo from "../components/common/Seo";
 import PageHeader from "../components/common/PageHeader";
+import FaqSection from "../components/common/FaqSection";
+import { servicesFaqs } from "../data/seoContent";
 import {
   legacyServiceSlugs,
   serviceCardsData,
@@ -49,24 +51,40 @@ export default function Services() {
     <div className="bg-[#fafbf9] text-[#1a1a1a]">
       {service ? (
         <Seo
-          title={service.title.replace(/\d+\s*[×x]\s*\d+\s*/, "")}
+          title={`${service.title.replace(/\d+\s*[×x]\s*\d+\s*/, "")} in Kolkata`}
           description={`${service.desc} Book ${service.title} with Health Cross Organization in Kolkata.`}
           path={`/services/${service.slug}`}
         />
       ) : (
         <Seo
-          title="Our Services"
-          description="Explore Health Cross Organization's home healthcare services in Kolkata — elder care, critical care, physiotherapy, nursing, diagnostics and more, delivered at your doorstep."
+          title="Home Care Services in Kolkata"
+          description="Home care services in Kolkata: doctor on call for home visits, nursing services at home, injection at home, post-surgery and elderly care. Response in ~30 mins."
           path="/services"
         />
       )}
+      {/* Each service URL gets its own H1 ("Doctor Home Visit in Kolkata"). */}
       <PageHeader
-        title="Our Services"
-        description="Elder care, critical care, physiotherapy, nursing, diagnostics and more, delivered at your doorstep."
-        crumbs={[{ label: "Our Services" }]}
+        eyebrow="Our Services"
+        title={service ? `${service.title} in Kolkata` : "Home Care Services in Kolkata"}
+        description={
+          service
+            ? service.desc
+            : "Doctor home visits, 24×7 nursing, elderly care, critical care, physiotherapy and diagnostics: home health care services in Kolkata, delivered at your doorstep."
+        }
+        crumbs={
+          service
+            ? [{ label: "Our Services", to: "/services" }, { label: service.title }]
+            : [{ label: "Our Services" }]
+        }
       />
       <CareServicesSection activeSlug={activeSlug} />
       <ServicesGrid activeSlug={activeSlug} />
+      <FaqSection
+        title="Home care services: frequently asked questions"
+        subtitle="Post-surgery care, injections at home, elderly caretakers and more."
+        faqs={servicesFaqs}
+        className="bg-[#f4f8f6]"
+      />
     </div>
   );
 }

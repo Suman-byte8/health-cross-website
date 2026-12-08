@@ -58,7 +58,7 @@ export const serviceCardsData = [
     badge: "Elder Care",
     title: "Elder Care at Home",
     description:
-      "Daily assistance, medication support and companionship for seniors.",
+      "24 hour elderly care at home — daily assistance, medication support and companionship for seniors.",
     icon: Users,
     highlights: ["Daily living assistance", "Medication support", "Companionship for seniors"],
   },
@@ -168,25 +168,25 @@ export const serviceGridData = [
     icon: Stethoscope,
     slug: "doctor-home-visit",
     title: "Doctor Home Visit",
-    desc: "Medical consultation at your doorstep.",
+    desc: "Doctor on call for home visits across Kolkata — consultation at your doorstep.",
   },
   {
     icon: Siren,
     slug: "emergency-home-care",
     title: "24×7 Emergency Home Care",
-    desc: "Rapid medical response at home, any hour of the day or night.",
+    desc: "Emergency home health care — rapid medical response at home, any hour of the day or night.",
   },
   {
     icon: HeartPulse,
     slug: "nursing-care",
     title: "24×7 Nursing Care",
-    desc: "Round-the-clock professional nursing support.",
+    desc: "Nurse for home care in Kolkata — round-the-clock nursing, including post-surgery care.",
   },
   {
     icon: UserCog,
     slug: "medical-attendant",
     title: "24×7 Medical Attendant",
-    desc: "Continuous care by trained medical staff.",
+    desc: "Trained caretaker for elderly people and patients, day and night.",
   },
   {
     icon: Wind,
@@ -266,7 +266,7 @@ export const serviceGridData = [
     icon: BriefcaseMedical,
     slug: "medical-procedures",
     title: "Medical Procedures",
-    desc: "Clinical procedures performed safely at home by trained professionals.",
+    desc: "Clinical procedures and post-surgery care performed safely at home by trained professionals.",
     subServices: [
       "Urinary Catheterization",
       "Ryle's Tube Insertion",
@@ -285,7 +285,7 @@ export const serviceGridData = [
     icon: Syringe,
     slug: "drug-administration",
     title: "Drug Administration",
-    desc: "Injections, infusions and transfusions given safely at home.",
+    desc: "Injection at home service — injections, infusions and transfusions given safely at home.",
     subServices: [
       "I.V. or I.M. Injection",
       "I.V. Antibiotics",

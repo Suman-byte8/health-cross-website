@@ -42,10 +42,13 @@ const HeroSection = () => {
             <div className="relative z-10">
               <div className="inline-flex items-center gap-2 rounded-full bg-[#e5f3ef] px-3 py-1.5 text-xs font-semibold tracking-wide text-[#0d7055] ring-1 ring-[#0d7055]/15">
                 <span className="inline-flex h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
-                Home Healthcare • Kolkata • Since 2023
+                {/* The page's H1 carries the main search phrase; the large
+                    tagline below is styled the same as before but isn't the H1. */}
+                <h1 className="text-xs font-semibold">Home Health Care Services in Kolkata</h1>
+                <span aria-hidden="true">•</span> Since 2023
               </div>
 
-              <h1 className="mt-5 font-serif text-[36px] font-bold leading-tight text-[#1a1a1a] tracking-tight sm:text-[44px] lg:text-[52px]">
+              <p className="mt-5 font-serif text-[36px] font-bold leading-tight text-[#1a1a1a] tracking-tight sm:text-[44px] lg:text-[52px]">
                 {heroWords.map((word, index) => (
                   <span
                     key={word}
@@ -57,12 +60,13 @@ const HeroSection = () => {
                     {word}&nbsp;
                   </span>
                 ))}
-              </h1>
+              </p>
 
               <p className="mt-4 max-w-[560px] text-[15px] leading-6 text-[#1a1a1a]/70">
-                Compassionate clinical care delivered at your doorstep — from
-                elder care and critical support to physiotherapy, diagnostics and
-                doctor visits across Kolkata.
+                Compassionate home medical services delivered at your doorstep —
+                from a doctor home visit and nursing services at home to 24 hour
+                elderly care, critical support, physiotherapy and diagnostics
+                across Kolkata.
               </p>
               <p className="mt-2 text-[15px] italic text-[#0d7055]">
                 "Where healing meets home."

@@ -31,7 +31,7 @@ const ServicesGrid = ({ activeSlug }) => {
       <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
         <SectionHeading
           eyebrow={`${serviceGridData.length} HOME SERVICES`}
-          title="Everything you need, at home"
+          title="Every home health care service, under one roof"
           subtitle={'Tap "Contact Now" to check availability in your area — we respond within 30 minutes.'}
         />
 
