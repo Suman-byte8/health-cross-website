@@ -4,10 +4,8 @@
 // Client requirements:
 // - NO doctor photographs, initials, avatars or silhouettes anywhere. Cards
 //   are typography-only.
-// - Names, designations and qualifications are exactly as supplied. Do not
-//   add hospitals, experience, awards, ratings or extra specialties without
-//   client confirmation. Unknown fields are left out, never filled with
-//   placeholders.
+// - Names, designations, qualifications and experience are exactly as
+//   supplied. Unknown fields are left out, never filled with placeholders.
 //
 // Fields:
 // - `name`           required, rendered verbatim.
@@ -21,6 +19,7 @@
 // - `qualifications` optional list, shown comma-separated under the title.
 // - `hospital`       optional hospital affiliation, as supplied by the client.
 // - `serviceArea`    optional home-visit note, as supplied by the client.
+// - `experience`     optional experience detail, as supplied by the client.
 //
 // CMS note: `doctors` is the future CMS "Doctors" collection in miniature,
 // one object per CMS record.
@@ -42,6 +41,7 @@ export const specialties = [
     label: "Gynaecology",
     aliases: ["gynecology", "gynecologist", "obstetrics", "infertility", "ivf"],
   },
+  { id: "physiotherapy", label: "Physiotherapy" },
 ];
 
 export const doctors = [
@@ -129,6 +129,13 @@ export const doctors = [
     specialty: "gynaecology",
     designation: "Gynaecologist",
     qualifications: ["MBBS", "MS (O & G)", "Trained in Infertility & IVF"],
+  },
+  {
+    name: "Anirban Kapri",
+    specialty: "physiotherapy",
+    designation: "Physiotherapist",
+    qualifications: ["DPT (RG KAR) (SMFWB)", "BPT ( CAEHS) (UPSMF)"],
+    experience: "10 years of experience",
   },
 ];
 

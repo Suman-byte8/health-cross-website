@@ -33,10 +33,12 @@ const searchText = new Map(
     const parts = [
       d.name,
       d.designation,
+      d.experience,
       d.hospital,
       d.serviceArea,
       d.specialtyLabel,
       s?.label,
+      ...(d.qualifications ?? []),
       ...(s?.aliases ?? []),
     ];
     return [d.name, normalize(parts.filter(Boolean).join(" "))];
@@ -106,6 +108,10 @@ const DoctorCard = ({ doctor }) => {
           <span className="sr-only">Qualifications: </span>
           {doctor.qualifications.join(", ")}
         </p>
+      )}
+
+      {doctor.experience && (
+        <p className="mt-2 text-[13px] leading-5 text-[#5F726D]">{doctor.experience}</p>
       )}
 
       {(doctor.hospital || doctor.serviceArea) && (
