@@ -39,8 +39,8 @@ export default function Navbar() {
             </span>
           </div>
           <div className="flex items-center gap-4">
-            <a href="tel:+917439036203" className="flex items-center gap-1.5 font-semibold hover:text-white">
-              <Phone className="h-3.5 w-3.5 text-[#ffd699]" /> 74390 36203
+            <a href="tel:+919732443744" className="flex items-center gap-1.5 font-semibold hover:text-white">
+              <Phone className="h-3.5 w-3.5 text-[#ffd699]" /> 97324 43744
             </a>
             <span className="h-3 w-px bg-white/25" />
             <a href="https://www.facebook.com/HealthCrossHomeHealthCare/" target="_blank" rel="noreferrer" aria-label="Facebook" className="hover:text-white">
@@ -116,7 +116,7 @@ export default function Navbar() {
               <MessageCircle className="h-4 w-4" /> WhatsApp Us
             </a>
             <a
-              href="tel:+917439036203"
+              href="tel:+919732443744"
               className="flex items-center justify-center gap-2 rounded-lg border border-[#0d7055] px-4 py-3 text-sm font-semibold text-[#0d7055]"
             >
               <Phone className="h-4 w-4" /> Call Now
