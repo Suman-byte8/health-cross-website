@@ -27,6 +27,11 @@
 // Order here is the order of the filter chips. A specialty with no doctors
 // is hidden automatically. `aliases` are search-only keywords (never shown).
 export const specialties = [
+  {
+    id: "clinical-coordination",
+    label: "Clinical Coordinator",
+    aliases: ["coordinator", "co-ordinator", "care coordinator"],
+  },
   { id: "general-medicine", label: "General Medicine & Critical Care" },
   { id: "pulmonology", label: "Pulmonology", aliases: ["chest medicine", "pulmonologist"] },
   { id: "neurology", label: "Neurology" },
@@ -66,8 +71,7 @@ export const doctors = [
   },
   {
     name: "Dr. Inayet Kabir",
-    specialty: "general-medicine",
-    specialtyLabel: "General Physician",
+    specialty: "clinical-coordination",
     designation: "Critical Care Clinical Coordinator",
   },
   {
@@ -88,6 +92,7 @@ export const doctors = [
   {
     name: "Dr. Sumalay Kar",
     specialty: "general-medicine",
+    specialtyLabel: "General Physician",
     designation: "Senior Consultant Physician",
     qualifications: [
       "M.B.B.S. (Cal)",
@@ -137,10 +142,16 @@ export const doctors = [
     qualifications: ["DPT (RG KAR) (SMFWB)", "BPT ( CAEHS) (UPSMF)"],
     experience: "10 years of experience",
   },
+  {
+    name: "Jayeeta Ghosh",
+    specialty: "physiotherapy",
+    designation: "Physiotherapist",
+    qualifications: ["BPT (Physiotherapy)"],
+  },
 ];
 
 // Non-clinical management staff. Shown in their own panel below the directory
 // and deliberately kept out of the specialty filters (not a medical specialty).
 export const managementTeam = [
-  { name: "Biki Saha", role: "Executive Management" },
+  { name: "Biki Saha", role: "Executive Marketing Manager" },
 ];
