@@ -16,7 +16,7 @@ const PricingSection = () => {
           {plansData.map((plan) => (
             <div
               key={plan.name}
-              className={`rounded-xl p-6 lg:p-7 shadow-sm transition hover:shadow-xl ${
+              className={`flex flex-col rounded-xl p-6 lg:p-7 shadow-sm transition hover:shadow-xl ${
                 plan.highlight
                   ? "bg-[#0d7055] text-white scale-105 hover:scale-[1.08]"
                   : "bg-white border border-gray-200 hover:scale-[1.02]"
@@ -59,7 +59,7 @@ const PricingSection = () => {
               >
                 {plan.description}
               </p>
-              <ul className="mt-6 space-y-3 text-sm">
+              <ul className="mt-6 flex-1 space-y-3 text-sm">
                 {plan.features.map((feature) => (
                   <li key={feature} className="flex gap-2.5">
                     <CheckCircle2

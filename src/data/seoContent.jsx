@@ -10,7 +10,7 @@ export const homeFaqs = [
   },
   {
     q: "What are the doctor home visit charges?",
-    a: "Doctor home visit charges depend on whether you need a general physician or a specialist, the time of the visit and your location in Kolkata. Call or WhatsApp us for an exact quote before you book. For regular visits, our Advanced plan (₹3,999/month) includes one doctor home visit and the Elite plan (₹6,999/month) includes two.",
+    a: "Doctor home visit charges depend on whether you need a general physician or a specialist, the time of the visit and your location in Kolkata. Call or WhatsApp us for an exact quote before you book. For regular visits, our Care Plus plan (₹3,999/month) includes one doctor home visit a month and the Premium Priority plan (₹6,999/month) includes two.",
   },
   {
     q: "How do I find a home visit doctor near me?",
