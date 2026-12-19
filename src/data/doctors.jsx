@@ -20,6 +20,7 @@
 // - `hospital`       optional hospital affiliation, as supplied by the client.
 // - `serviceArea`    optional home-visit note, as supplied by the client.
 // - `experience`     optional experience detail, as supplied by the client.
+// - `interest`       optional clinical special interest, as supplied.
 //
 // CMS note: `doctors` is the future CMS "Doctors" collection in miniature,
 // one object per CMS record.
@@ -39,14 +40,14 @@ export const specialties = [
   { id: "nephrology", label: "Nephrology" },
   { id: "gastroenterology", label: "Gastroenterology" },
   { id: "orthopedics", label: "Orthopedic Surgery", aliases: ["orthopaedics", "orthopedic", "orthopaedic", "bone", "joint"] },
-  { id: "dentistry", label: "Dentistry", aliases: ["dental"] },
-  { id: "pediatrics", label: "Pediatrics", aliases: ["paediatrics", "paediatrician"] },
+  { id: "pediatrics", label: "Pediatrician", aliases: ["pediatrics", "paediatrics", "paediatrician"] },
   {
     id: "gynaecology",
     label: "Gynaecology",
     aliases: ["gynecology", "gynecologist", "obstetrics", "infertility", "ivf"],
   },
   { id: "physiotherapy", label: "Physiotherapy" },
+  { id: "dentistry", label: "Dentistry", aliases: ["dental"] },
 ];
 
 export const doctors = [
@@ -75,21 +76,6 @@ export const doctors = [
     designation: "Critical Care Clinical Coordinator",
   },
   {
-    name: "Dr. Rupam Paul",
-    specialty: "general-medicine",
-    specialtyLabel: "General Physician",
-    designation: "General Physician",
-    hospital: "Fortis Hospital",
-    serviceArea: "Home Visit Expert",
-  },
-  {
-    name: "Dr. Ashik Ikbal",
-    specialty: "general-medicine",
-    designation: "Critical Care Expert",
-    qualifications: ["MBBS", "MD", "CCEBDM"],
-    serviceArea: "Home Visit Expert",
-  },
-  {
     name: "Dr. Sumalay Kar",
     specialty: "general-medicine",
     specialtyLabel: "General Physician",
@@ -100,11 +86,34 @@ export const doctors = [
     ],
   },
   {
+    name: "Dr. Ashik Ikbal",
+    specialty: "general-medicine",
+    designation: "Critical Care Expert",
+    qualifications: ["MBBS", "MD", "CCEBDM"],
+    serviceArea: "Home Visit Expert",
+  },
+  {
     name: "Dr. Sayantan Debnath",
     specialty: "general-medicine",
     specialtyLabel: "General Physician",
     designation: "General Physician",
     qualifications: ["MBBS", "MD", "CCEBDM", "MRCP 1"],
+  },
+  {
+    name: "Dr. Santanu Biswas",
+    specialty: "general-medicine",
+    specialtyLabel: "General Physician",
+    designation: "General Physician",
+    qualifications: ["MBBS", "MRCP 1"],
+    interest: "Special interest in critical care",
+  },
+  {
+    name: "Dr. Rupam Paul",
+    specialty: "general-medicine",
+    specialtyLabel: "General Physician",
+    designation: "General Physician",
+    hospital: "Fortis Hospital",
+    serviceArea: "Home Visit Expert",
   },
   {
     name: "Dr. Subhadip Gupta",
@@ -118,9 +127,9 @@ export const doctors = [
     designation: "Cardiologist",
     qualifications: ["DM (Cardiology)"],
   },
-  { name: "Dr. Kity Sarkar", specialty: "nephrology", designation: "Nephrologist" },
-  { name: "Dr. Anirban Palit", specialty: "nephrology", designation: "Nephrologist" },
-  { name: "Dr. Shahid Aziz", specialty: "gastroenterology", designation: "Gastroenterologist" },
+  { name: "Dr. Kity Sarkar", specialty: "nephrology", designation: "DM Nephro" },
+  { name: "Dr. Anirban Palit", specialty: "nephrology", designation: "DM Nephro" },
+  { name: "Dr. Shahid Aziz", specialty: "gastroenterology", designation: "DM Gastro" },
   {
     name: "DR. Arka Chatterjee",
     specialty: "orthopedics",
@@ -128,7 +137,7 @@ export const doctors = [
     qualifications: ["M.S(Orthopedics)"],
   },
   { name: "Dr. Neha Shabnam", specialty: "dentistry", designation: "Consultant Dentist" },
-  { name: "Dr. Priyadarshini Sannigrahi", specialty: "pediatrics", designation: "Pediatrician" },
+  { name: "Dr. Priyadarshini Sannigrahi", specialty: "pediatrics", designation: "MD Pedia" },
   {
     name: "Dr. Khooshboo Agarwal",
     specialty: "gynaecology",

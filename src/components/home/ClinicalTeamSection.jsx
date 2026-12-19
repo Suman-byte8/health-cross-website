@@ -10,6 +10,7 @@ import {
   ChevronLeft,
   ChevronRight,
   GraduationCap,
+  HeartPulse,
   MapPin,
   Search,
   X,
@@ -57,6 +58,7 @@ const searchText = new Map(
       d.name,
       d.designation,
       d.experience,
+      d.interest,
       d.hospital,
       d.serviceArea,
       d.specialtyLabel,
@@ -145,6 +147,7 @@ const DoctorCard = ({ doctor }) => {
       srLabel: "Qualifications: ",
       text: doctor.qualifications.join(", "),
     },
+    doctor.interest && { key: "interest", Icon: HeartPulse, text: doctor.interest },
     doctor.experience && {
       key: "experience",
       Icon: Award,
