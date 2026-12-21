@@ -116,6 +116,23 @@ export const doctors = [
     serviceArea: "Home Visit Expert",
   },
   {
+    name: "Dr. Joydeep Ghosh",
+    specialty: "neurology",
+    designation: "Consultant Physician & Neurologist",
+    qualifications: [
+      "M.B.B.S (N.R.S. Med. College)",
+      "M.D (Gen. Med., MCK)",
+      "DM (NEUROLOGY), BIN SSKM",
+    ],
+    interest: "Special Interest in Rheumatology",
+  },
+  {
+    name: "Dr. Subhadeep Gupta",
+    specialty: "neurology",
+    designation: "Senior Consultant",
+    qualifications: ["DM (Neuro)"],
+  },
+  {
     name: "Dr. Subhadip Gupta",
     specialty: "neurology",
     designation: "Neurologist",
