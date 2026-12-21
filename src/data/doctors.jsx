@@ -133,12 +133,6 @@ export const doctors = [
     qualifications: ["DM (Neuro)"],
   },
   {
-    name: "Dr. Subhadip Gupta",
-    specialty: "neurology",
-    designation: "Neurologist",
-    qualifications: ["DM (Neurology)"],
-  },
-  {
     name: "Dr. Indranil Basak",
     specialty: "cardiology",
     designation: "Cardiologist",
