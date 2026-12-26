@@ -11,12 +11,18 @@ import BlogDetail from './pages/BlogDetail.jsx'
 import NotFound from './pages/NotFound.jsx'
 import Footer from './components/Footer.jsx'
 import FloatingActions from './components/common/FloatingActions.jsx'
+import { captureAttribution } from './utils/attribution.js'
 
 // Handles both "scroll to top on route change" and "scroll to the target
 // section when a link carries a hash" (e.g. Navbar's Clinical Team link,
 // which points at /#wellness on the Home page from anywhere in the site).
 function ScrollToTop() {
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, search } = useLocation()
+
+  // Keep ad click IDs and UTM tags from any landing page for the lead form.
+  useEffect(() => {
+    captureAttribution(search)
+  }, [search])
 
   useEffect(() => {
     if (hash) {

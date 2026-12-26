@@ -12,6 +12,10 @@
 #   FTP_SERVER      e.g. ftp.yourdomain.com
 #   FTP_USERNAME
 #   FTP_PASSWORD
+# Repository variable (Settings → Secrets and variables → Actions → Variables):
+#   VITE_LEAD_ENDPOINT  the lead form's Google Apps Script web app URL
+#                       (apps-script/README.md). Not set: the site shows call
+#                       and WhatsApp buttons in place of the form.
 # Optional:
 #   FTP_SERVER_DIR  remote folder relative to the FTP login folder, must end
 #                   with "/" (default: ./ — the FTP account already opens
@@ -47,6 +51,8 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          VITE_LEAD_ENDPOINT: ${{ vars.VITE_LEAD_ENDPOINT }}
 
       - name: Upload to FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5

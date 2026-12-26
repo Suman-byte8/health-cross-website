@@ -9,6 +9,7 @@ import FaqSection from "../components/common/FaqSection";
 import JsonLd from "../components/blog/JsonLd";
 import ServiceDetails from "../components/services/ServiceDetails";
 import ReviewInfo from "../components/common/ReviewInfo";
+import LeadForm from "../components/common/LeadForm";
 import { reviewSchema } from "../components/blog/blogUtils";
 import { servicesFaqs } from "../data/seoContent";
 import { serviceDetails } from "../data/serviceDetails";
@@ -131,6 +132,18 @@ export default function Services() {
             reviewedBy={details.reviewedBy}
             lastReviewed={details.lastReviewed}
             className="mx-auto max-w-[1180px] px-4 py-3 text-xs text-[#1a1a1a]/65 sm:px-6"
+          />
+        </div>
+      )}
+      {service && (
+        <div className="bg-[#f4f8f6] py-8">
+          <LeadForm
+            service={service.title}
+            question={{
+              label: "When do you need care to start?",
+              options: ["Today", "In the next few days", "Planning ahead"],
+            }}
+            className="mx-auto max-w-[560px]"
           />
         </div>
       )}
