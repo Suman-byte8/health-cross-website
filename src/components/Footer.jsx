@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { Clock, Facebook, Heart, Instagram, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 
 import logo from '../assets/logo.png'
+import { CALL_DISPLAY, CALL_HREF, WHATSAPP_DISPLAY, usePageWhatsappLink } from '../utils/contact'
 
 const columns = [
   {
@@ -40,12 +41,14 @@ const columns = [
 const socials = [
   { icon: Facebook, label: 'Facebook', href: 'https://www.facebook.com/HealthCrossHomeHealthCare/' },
   { icon: Instagram, label: 'Instagram', href: 'https://www.instagram.com/healthcrosshome/' },
-  { icon: MessageCircle, label: 'WhatsApp', href: 'https://wa.me/919732443744' },
+  { icon: MessageCircle, label: 'WhatsApp', whatsapp: true },
 ]
 
 const columnClass = 'lg:border-l lg:border-white/15 lg:pl-8'
 
 export default function Footer() {
+  const whatsappHref = usePageWhatsappLink()
+  const socialLinks = socials.map((s) => (s.whatsapp ? { ...s, href: whatsappHref } : s))
   return (
     <footer className="bg-[#052e26] text-white">
       <div className="mx-auto max-w-[1180px] px-4 pt-12 sm:px-6">
@@ -74,9 +77,11 @@ export default function Footer() {
               </li>
               <li className="flex flex-wrap items-center gap-x-3">
                 <Phone className="h-4 w-4 text-[#ffd699]" />
-                <a href="tel:+917439036203" className="transition hover:text-white">74390 36203</a>
-                <span className="text-white/30">/</span>
-                <a href="tel:+919732443744" className="transition hover:text-white">97324 43744</a>
+                <a href={CALL_HREF} className="transition hover:text-white">Call {CALL_DISPLAY}</a>
+              </li>
+              <li className="flex flex-wrap items-center gap-x-3">
+                <MessageCircle className="h-4 w-4 text-[#ffd699]" />
+                <a href={whatsappHref} target="_blank" rel="noreferrer" className="transition hover:text-white">WhatsApp {WHATSAPP_DISPLAY}</a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-4 w-4 text-[#ffd699]" />
@@ -107,7 +112,7 @@ export default function Footer() {
             </div>
 
             <div className="flex gap-2">
-              {socials.map(({ icon: Icon, label, href }) => (
+              {socialLinks.map(({ icon: Icon, label, href }) => (
                 <a
                   key={label}
                   href={href}

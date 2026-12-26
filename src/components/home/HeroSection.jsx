@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { CALL_DISPLAY, CALL_HREF, WHATSAPP_DISPLAY, whatsappLink } from "../../utils/contact";
 import {
   ArrowRight,
   Clock3,
@@ -17,8 +18,8 @@ import HeroCareAnimation from "./HeroCareAnimation";
 
 // Quick-access tiles that overlap the bottom edge of the banner.
 const quickActions = [
-  { icon: Phone, label: "Call Now", hint: "74390 36203", href: "tel:+917439036203" },
-  { icon: MessageCircle, label: "WhatsApp Us", hint: "97324 43744", href: "https://wa.me/919732443744", external: true },
+  { icon: Phone, label: "Call Now", hint: CALL_DISPLAY, href: CALL_HREF },
+  { icon: MessageCircle, label: "WhatsApp Us", hint: WHATSAPP_DISPLAY, href: whatsappLink("home health care in Kolkata"), external: true },
   { icon: LayoutGrid, label: "Explore More", hint: "Our services", to: "/services" },
   { icon: Users, label: "Clinical Team", hint: "Meet our doctors", to: "/#wellness" },
 ];
@@ -80,7 +81,7 @@ const HeroSection = () => {
                   Explore More <ArrowRight className="h-4 w-4" />
                 </Link>
                 <a
-                  href="https://wa.me/919732443744"
+                  href={whatsappLink("home health care in Kolkata")}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 rounded-lg border border-[#0d7055]/25 bg-white px-7 py-3.5 text-sm font-semibold text-[#1a1a1a] transition hover:bg-[#0d7055]/5"

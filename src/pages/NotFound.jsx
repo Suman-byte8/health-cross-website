@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, MessageCircle, Phone } from "lucide-react";
 import Seo from "../components/common/Seo";
 import PageHeader from "../components/common/PageHeader";
+import { CALL_DISPLAY, CALL_HREF, WHATSAPP_DISPLAY, whatsappLink } from "../utils/contact";
 
 const links = [
   { label: "Home", to: "/" },
@@ -47,18 +48,18 @@ export default function NotFound() {
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <a
-              href="tel:+917439036203"
+              href={CALL_HREF}
               className="inline-flex items-center gap-2 rounded-lg bg-[#0d7055] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#0a5243]"
             >
-              <Phone className="h-4 w-4" /> Call 74390 36203
+              <Phone className="h-4 w-4" /> Call {CALL_DISPLAY}
             </a>
             <a
-              href="https://wa.me/919732443744"
+              href={whatsappLink("help finding a page on your website")}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#1eb855]"
             >
-              <MessageCircle className="h-4 w-4" /> WhatsApp 97324 43744
+              <MessageCircle className="h-4 w-4" /> WhatsApp {WHATSAPP_DISPLAY}
             </a>
           </div>
         </div>

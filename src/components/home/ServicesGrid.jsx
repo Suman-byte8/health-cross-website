@@ -1,6 +1,7 @@
 import { ArrowRight, Check } from "lucide-react";
 import { serviceGridData } from "../../data/homeData";
 import SectionHeading from "../common/SectionHeading";
+import { whatsappLink } from "../../utils/contact";
 
 const singleServices = serviceGridData.filter((s) => !s.subServices);
 const categoryServices = serviceGridData.filter((s) => s.subServices);
@@ -12,9 +13,9 @@ const cardClass = (isActive) =>
       : "border-gray-200"
   }`;
 
-const ContactLink = () => (
+const ContactLink = ({ topic }) => (
   <a
-    href="https://wa.me/919732443744"
+    href={whatsappLink(topic)}
     target="_blank"
     rel="noreferrer"
     className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#0d7055] transition hover:gap-2"
@@ -55,7 +56,7 @@ const ServicesGrid = ({ activeSlug }) => {
                 <div className="mt-1 text-xs text-[#1a1a1a]/60 flex-1">
                   {item.desc}
                 </div>
-                <ContactLink />
+                <ContactLink topic={item.title} />
               </div>
             );
           })}

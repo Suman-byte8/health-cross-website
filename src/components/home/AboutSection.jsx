@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Award, Users } from "lucide-react";
 import { aboutItemsData } from "../../data/homeData";
+import { CALL_HREF } from "../../utils/contact";
 import aboutImg from "../../assets/about_image.png";
 
 const AboutSection = () => {
@@ -91,7 +92,7 @@ const AboutSection = () => {
                 Book Consultation
               </Link>
               <a
-                href="tel:+919732443744"
+                href={CALL_HREF}
                 className="rounded-lg border border-[#0d7055]/15 bg-white px-6 py-3 text-sm font-semibold text-[#1a1a1a] hover:bg-[#0d7055]/5 transition"
               >
                 Talk to Us
