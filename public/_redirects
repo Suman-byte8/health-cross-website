@@ -5,5 +5,7 @@
 # Old URLs, matching public/.htaccess.
 /home-nursing-care-in-kolkata              /services/nursing-care              301
 /home-care-bedridden-patient-kolkata       /services/nursing-care              302
-/critical-care-nursing-at-home-in-kolkata  /services/critical-care-technologist 302
+/critical-care-nursing-at-home-in-kolkata  /services/critical-care-setup       301
 /services/injection-pushing                /services/drug-administration       301
+/services/doctor-on-call                   /services/doctor-home-visit         301
+/services/physiotherapy-at-home            /services/physiotherapy             301

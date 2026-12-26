@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import logo from '../assets/logo.png'
+import { CALL_DISPLAY, CALL_HREF, usePageWhatsappLink } from '../utils/contact'
 import { Clock, Facebook, Instagram, MapPin, Menu, MessageCircle, Phone, X } from 'lucide-react'
 
 const navLinks = [
@@ -24,6 +25,7 @@ const navItemClass = ({ isActive }) =>
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const whatsappHref = usePageWhatsappLink()
 
   return (
     <header className="sticky top-0 z-50 bg-white shadow-sm">
@@ -39,8 +41,8 @@ export default function Navbar() {
             </span>
           </div>
           <div className="flex items-center gap-4">
-            <a href="tel:+919732443744" className="flex items-center gap-1.5 font-semibold hover:text-white">
-              <Phone className="h-3.5 w-3.5 text-[#ffd699]" /> 97324 43744
+            <a href={CALL_HREF} className="flex items-center gap-1.5 font-semibold hover:text-white">
+              <Phone className="h-3.5 w-3.5 text-[#ffd699]" /> {CALL_DISPLAY}
             </a>
             <span className="h-3 w-px bg-white/25" />
             <a href="https://www.facebook.com/HealthCrossHomeHealthCare/" target="_blank" rel="noreferrer" aria-label="Facebook" className="hover:text-white">
@@ -70,7 +72,7 @@ export default function Navbar() {
 
           <div className="hidden items-center gap-3 lg:flex">
             <a
-              href="https://wa.me/919732443744"
+              href={whatsappHref}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-lg bg-[#0d7055] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0a5243]"
@@ -108,7 +110,7 @@ export default function Navbar() {
           ))}
           <div className="mt-4 grid grid-cols-2 gap-3">
             <a
-              href="https://wa.me/919732443744"
+              href={whatsappHref}
               target="_blank"
               rel="noreferrer"
               className="flex items-center justify-center gap-2 rounded-lg bg-[#0d7055] px-4 py-3 text-sm font-semibold text-white"
@@ -116,7 +118,7 @@ export default function Navbar() {
               <MessageCircle className="h-4 w-4" /> WhatsApp Us
             </a>
             <a
-              href="tel:+919732443744"
+              href={CALL_HREF}
               className="flex items-center justify-center gap-2 rounded-lg border border-[#0d7055] px-4 py-3 text-sm font-semibold text-[#0d7055]"
             >
               <Phone className="h-4 w-4" /> Call Now

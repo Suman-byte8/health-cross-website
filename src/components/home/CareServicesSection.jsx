@@ -22,7 +22,7 @@ const CareServicesSection = ({ activeSlug }) => {
             return (
               <article
                 key={card.slug}
-                id={`service-${card.slug}`}
+                id={`care-${card.slug}`}
                 aria-current={isActive ? "true" : undefined}
                 className={`group flex flex-col overflow-hidden rounded-xl border bg-white shadow-sm transition hover:-translate-y-1.5 hover:shadow-xl ${
                   isActive
@@ -65,7 +65,8 @@ const CareServicesSection = ({ activeSlug }) => {
                   </div>
 
                   <Link
-                    to="/contact"
+                    to={`/services/${card.slug}`}
+                    aria-label={`Learn more about ${card.title}`}
                     className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#0d7055] transition group-hover:gap-3"
                   >
                     Learn more <ArrowRight className="h-3.5 w-3.5" />

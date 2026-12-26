@@ -21,7 +21,7 @@ const root = resolve(import.meta.dirname, "..");
 const distDir = join(root, "dist");
 const serverEntry = join(root, "dist-server", "entry-server.js");
 
-const { render, publicRoutes, SITE_URL, serviceDetails, blogs } = await import(pathToFileURL(serverEntry).href);
+const { render, publicRoutes, SITE_URL, serviceDetails, serviceSlugs, getService, blogs } = await import(pathToFileURL(serverEntry).href);
 const template = await readFile(join(distDir, "index.html"), "utf8");
 
 const escapeHtml = (value = "") =>
@@ -71,6 +71,40 @@ function buildPage(body, head, { notFound = false } = {}) {
 // Text that must never reach a live page.
 const PLACEHOLDER = /\[(?:placeholder|todo|tbd|tbc|insert|add|your)\b[^\]]*\]|lorem ipsum|\bTODO\b/i;
 
+const decodeHtml = (text) =>
+  text.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+const typesIn = (node) =>
+  node && typeof node === "object"
+    ? [...[node["@type"]].flat().filter(Boolean), ...Object.values(node).flatMap(typesIn)]
+    : [];
+
+// Every JSON-LD block must parse; FAQPage questions and answers must be the
+// ones visible on the page; no Review or AggregateRating for Health Cross.
+function checkStructuredData(html) {
+  const problems = [];
+  const visible = decodeHtml(html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " "));
+  for (const [, raw] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    let data;
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      problems.push("invalid JSON-LD");
+      continue;
+    }
+    for (const node of [data].flat()) {
+      if (node["@context"] !== "https://schema.org") problems.push("JSON-LD without @context");
+      const types = typesIn(node);
+      if (types.includes("Review") || types.includes("AggregateRating")) problems.push("Review/AggregateRating structured data");
+      if (node["@type"] === "FAQPage") {
+        for (const { name, acceptedAnswer } of node.mainEntity) {
+          if (!visible.includes(name) || !visible.includes(acceptedAnswer.text)) problems.push(`FAQ not visible on page: "${name}"`);
+        }
+      }
+    }
+  }
+  return problems;
+}
+
 // Fails the build if a page lost something crawlers rely on.
 function checkPage(path, html, head) {
   const problems = [];
@@ -83,23 +117,49 @@ function checkPage(path, html, head) {
   }
   const h1s = html.match(/<h1[\s>]/g)?.length ?? 0;
   if (h1s !== 1) problems.push(`${h1s} <h1> elements (expected 1)`);
+  problems.push(...checkStructuredData(html));
   if (problems.length) throw new Error(`Pre-render of ${path}: ${problems.join(", ")}`);
 }
 
-// src/data/serviceDetails.jsx: every key must be a real service, and every
-// FAQ needs both a question and an answer.
-const servicePaths = new Set(publicRoutes.map(({ path }) => path));
+// src/data/serviceDetails.jsx: one entry per service, valid FAQs and
+// prices, and copy published only with a reviewer and a review date.
+for (const slug of serviceSlugs) {
+  if (!serviceDetails[slug]) throw new Error(`serviceDetails: no entry for service "${slug}"`);
+}
 for (const [slug, details] of Object.entries(serviceDetails)) {
-  if (!servicePaths.has(`/services/${slug}`)) {
-    throw new Error(`serviceDetails: "${slug}" is not a service slug`);
+  const where = `serviceDetails["${slug}"]`;
+  if (!serviceSlugs.includes(slug)) throw new Error(`serviceDetails: "${slug}" is not a service slug`);
+  const faqs = details.draft?.faqs ?? [];
+  for (const faq of faqs) {
+    if (!faq.q?.trim() || !faq.a?.trim()) throw new Error(`${where}: FAQ without q or a`);
   }
-  for (const faq of details.faqs ?? []) {
-    if (!faq.q?.trim() || !faq.a?.trim()) throw new Error(`serviceDetails["${slug}"]: FAQ without q or a`);
+  if (faqs.length > 0 && (faqs.length < 4 || faqs.length > 6)) {
+    throw new Error(`${where}: ${faqs.length} FAQs (expected 4-6)`);
   }
   if (details.price != null && typeof details.price.amount !== "number") {
-    throw new Error(`serviceDetails["${slug}"]: price.amount must be a number`);
+    throw new Error(`${where}: price.amount must be a number`);
+  }
+  if (details.approved && (!details.reviewedBy?.trim() || !details.lastReviewed?.trim())) {
+    throw new Error(`${where}: approved copy needs reviewedBy and lastReviewed`);
   }
 }
+
+// No two service pages may share an FAQ set or their main text, in what is
+// published now and in the drafts awaiting review.
+const assertUnique = (label, entries) => {
+  const seen = new Map();
+  for (const [slug, key] of entries) {
+    if (!key) continue;
+    if (seen.has(key)) throw new Error(`Service pages "${seen.get(key)}" and "${slug}" have the same ${label}`);
+    seen.set(key, slug);
+  }
+};
+const published = serviceSlugs.map((slug) => [slug, getService(slug)]);
+assertUnique("main text", published.map(([slug, s]) => [slug, [s.answer, ...s.included].join("|")]));
+assertUnique("FAQs", published.map(([slug, s]) => [slug, s.faqs.map((f) => f.q).sort().join("|")]));
+const drafts = Object.entries(serviceDetails).map(([slug, d]) => [slug, d.draft ?? {}]);
+assertUnique("draft answer", drafts.map(([slug, d]) => [slug, d.answer]));
+assertUnique("draft FAQs", drafts.map(([slug, d]) => [slug, (d.faqs ?? []).map((f) => f.q).sort().join("|")]));
 
 // "Last reviewed" must be a real date (it is published as an ISO date).
 for (const [name, { lastReviewed }] of [
@@ -115,9 +175,12 @@ await rm(join(distDir, "services"), { recursive: true, force: true });
 await rm(join(distDir, "blogs"), { recursive: true, force: true });
 
 const titles = new Map();
-for (const { path } of publicRoutes) {
+for (const { path, noindex } of publicRoutes) {
   const { html, head } = render(path);
   checkPage(path, html, head);
+  if (Boolean(head.noindex) !== Boolean(noindex)) {
+    throw new Error(`Pre-render of ${path}: noindex is ${Boolean(head.noindex)}, routes.js says ${Boolean(noindex)}`);
+  }
   if (head.url !== new URL(path, SITE_URL).href) {
     throw new Error(`Pre-render of ${path}: canonical is ${head.url}`);
   }
@@ -145,7 +208,7 @@ for (const { path } of publicRoutes) {
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...publicRoutes.map(
+  ...publicRoutes.filter(({ noindex }) => !noindex).map(
     ({ path, lastmod }) =>
       `  <url><loc>${escapeHtml(new URL(path, SITE_URL).href)}</loc>${
         lastmod ? `<lastmod>${lastmod}</lastmod>` : ""
@@ -156,4 +219,6 @@ const sitemap = [
 ].join("\n");
 await writeFile(join(distDir, "sitemap.xml"), sitemap);
 
-console.log(`Pre-rendered ${publicRoutes.length} pages and sitemap.xml.`);
+console.log(
+  `Pre-rendered ${publicRoutes.length} pages and sitemap.xml (${publicRoutes.filter((r) => !r.noindex).length} URLs).`
+);

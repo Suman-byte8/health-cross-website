@@ -1,22 +1,33 @@
 // Google reputation data.
 //
-// `googleRatingSummary.rating` (5.0) is the overall rating set by the client;
-// the homepage hero badge shows the same figure.
+// The overall Google rating is shown (as plain text, on the homepage and in
+// the hero) only when all four are confirmed by the client: the rating, the
+// number of ratings, the date it was checked (YYYY-MM-DD) and the Google
+// Business Profile link. Until then no rating figure is shown at all.
+// Never add Review or AggregateRating structured data for Health Cross.
 //
-// `reviewCount` and `profileUrl` are intentionally left for the client to
-// confirm/supply (their exact Google review count and their Google Business
-// Profile short link). `profileUrl` falls back to a Google Maps search built
-// from the organization's real, already-published name and address so the
-// "View on Google" CTA still works until the client provides the exact link.
+// `searchUrl` is a Google Maps search for the organization's published name
+// and address, used for the "Find us on Google" button until `profileUrl`
+// is supplied.
 //
 // CMS note: see CMS Integration Points documentation for the future
 // "Google Reviews" collection shape.
 export const googleRatingSummary = {
-  rating: 5,
+  rating: null, // e.g. 4.9, as shown on the Google profile
   outOf: 5,
-  reviewCount: null, // TODO(client): confirm total Google review count
-  profileUrl:
+  ratingCount: null, // e.g. 87
+  checkedOn: "", // e.g. "2027-01-05"
+  profileUrl: "", // the Google Business Profile link
+  searchUrl:
     "https://www.google.com/maps/search/?api=1&query=Health+Cross+Organization+68%2F44+Jessore+Road+Kolkata",
+};
+
+// The confirmed rating, or null while any of its four parts is missing.
+export const confirmedGoogleRating = () => {
+  const { rating, outOf, ratingCount, checkedOn, profileUrl } = googleRatingSummary;
+  return typeof rating === "number" && ratingCount > 0 && checkedOn && profileUrl
+    ? { rating, outOf, ratingCount, checkedOn, profileUrl }
+    : null;
 };
 
 // Real Google reviews supplied by the client. Text is reproduced as given,

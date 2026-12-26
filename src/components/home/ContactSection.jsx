@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Clock3, Heart, MapPin, MessageCircle, Phone } from "lucide-react";
+import { pushEvent } from "../../utils/tracking";
 
 const WHATSAPP_NUMBER = "919732443744";
 
@@ -38,6 +39,9 @@ const ContactSection = () => {
     const text = encodeURIComponent(lines.join("\n"));
     const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + text;
 
+    // Opened with window.open, not a link, so the site-wide WhatsApp
+    // listener doesn't see it: push the event here.
+    pushEvent("whatsapp_click", { service: form.service, page_path: window.location.pathname });
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
@@ -53,7 +57,7 @@ const ContactSection = () => {
   return (
     <section id="contact" className="bg-[#f4f8f6] py-10 lg:py-14">
       <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#e5f3ef] via-white to-[#fff8e1] border border-gray-200 p-8 lg:p-10">
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#e5f3ef] via-white to-[#fff8e1] border border-gray-200 p-5 sm:p-8 lg:p-10">
           <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] items-center">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full bg-white border border-gray-200 px-3 py-1 text-xs font-bold text-[#0d7055]">

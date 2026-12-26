@@ -9,13 +9,15 @@ import Contact from './pages/Contact.jsx'
 import Blogs from './pages/Blogs.jsx'
 import BlogDetail from './pages/BlogDetail.jsx'
 import NotFound from './pages/NotFound.jsx'
+import LegalPage from './pages/LegalPage.jsx'
+import OurDoctors from './pages/OurDoctors.jsx'
 import Footer from './components/Footer.jsx'
 import FloatingActions from './components/common/FloatingActions.jsx'
-import LiveActivityBar from './components/common/LiveActivityBar.jsx'
+import { installWhatsappTracking } from './utils/tracking.js'
 
 // Handles both "scroll to top on route change" and "scroll to the target
 // section when a link carries a hash" (e.g. Navbar's Clinical Team link,
-// which points at /#wellness on the Home page from anywhere in the site).
+// which can point at a section such as /#wellness from anywhere in the site).
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
 
@@ -37,6 +39,8 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  useEffect(() => installWhatsappTracking(), [])
+
   return (
     <>
       <ScrollToTop />
@@ -51,12 +55,14 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/blogs" element={<Blogs />} />
           <Route path="/blogs/:slug" element={<BlogDetail />} />
+          <Route path="/our-doctors" element={<OurDoctors />} />
+          <Route path="/privacy" element={<LegalPage page="privacy" />} />
+          <Route path="/terms" element={<LegalPage page="terms" />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />
       <FloatingActions />
-      <LiveActivityBar />
     </>
   )
 }

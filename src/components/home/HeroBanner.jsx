@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, MessageCircle, Phone } from "lucide-react";
+import { CALL_HREF, whatsappLink } from "../../utils/contact";
 
 // Banner images are picked up automatically from src/assets/banners/
 // (png, jpg, webp), sorted by file name — e.g. banner-1.webp, banner-2.webp.
@@ -59,13 +60,13 @@ const HeroBanner = () => {
             </p>
             <div className="pointer-events-auto mt-3 flex flex-wrap gap-2 sm:mt-4">
               <a
-                href="tel:+917439036203"
+                href={CALL_HREF}
                 className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-2 text-xs font-semibold text-[#0d7055] shadow transition hover:bg-[#e5f3ef] sm:px-5 sm:py-2.5 sm:text-sm"
               >
                 <Phone className="h-3.5 w-3.5" /> Call Now 74390 36203
               </a>
               <a
-                href="https://wa.me/919732443744"
+                href={whatsappLink("home health care in Kolkata")}
                 target="_blank"
                 rel="noreferrer"
                 className="hidden items-center gap-1.5 rounded-lg border border-white/50 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10 sm:inline-flex"

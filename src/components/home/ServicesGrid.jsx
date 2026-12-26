@@ -1,6 +1,8 @@
+import { Link } from "react-router-dom";
 import { ArrowRight, Check } from "lucide-react";
 import { serviceGridData } from "../../data/homeData";
 import SectionHeading from "../common/SectionHeading";
+import { whatsappLink } from "../../utils/contact";
 
 const singleServices = serviceGridData.filter((s) => !s.subServices);
 const categoryServices = serviceGridData.filter((s) => s.subServices);
@@ -12,9 +14,9 @@ const cardClass = (isActive) =>
       : "border-gray-200"
   }`;
 
-const ContactLink = () => (
+const ContactLink = ({ topic }) => (
   <a
-    href="https://wa.me/919732443744"
+    href={whatsappLink(topic)}
     target="_blank"
     rel="noreferrer"
     className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#0d7055] transition hover:gap-2"
@@ -49,13 +51,16 @@ const ServicesGrid = ({ activeSlug }) => {
                 <div className="inline-flex h-14 w-14 items-center justify-center rounded-xl bg-[#e5f3ef] text-[#0d7055]">
                   <Icon className="h-7 w-7" />
                 </div>
-                <div className="mt-3 text-[13.5px] font-bold leading-tight">
+                <Link
+                  to={`/services/${item.slug}`}
+                  className="mt-3 text-[13.5px] font-bold leading-tight hover:text-[#0d7055] hover:underline"
+                >
                   {item.title}
-                </div>
+                </Link>
                 <div className="mt-1 text-xs text-[#1a1a1a]/60 flex-1">
                   {item.desc}
                 </div>
-                <ContactLink />
+                <ContactLink topic={item.title} />
               </div>
             );
           })}
@@ -78,9 +83,12 @@ const ServicesGrid = ({ activeSlug }) => {
                       <Icon className="h-7 w-7" />
                     </div>
                     <div>
-                      <div className="text-[15px] font-bold leading-tight">
+                      <Link
+                        to={`/services/${item.slug}`}
+                        className="text-[15px] font-bold leading-tight hover:text-[#0d7055] hover:underline"
+                      >
                         {item.title}
-                      </div>
+                      </Link>
                       <div className="mt-1 text-xs text-[#1a1a1a]/60">
                         {item.desc}
                       </div>
@@ -94,7 +102,7 @@ const ServicesGrid = ({ activeSlug }) => {
                       </li>
                     ))}
                   </ul>
-                  <ContactLink />
+                  <ContactLink topic={item.title} />
                 </div>
               );
             })}

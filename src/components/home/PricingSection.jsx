@@ -1,6 +1,7 @@
 import { CheckCircle2 } from "lucide-react";
 import { plansData } from "../../data/homeData";
 import SectionHeading from "../common/SectionHeading";
+import { whatsappLink } from "../../utils/contact";
 
 const PricingSection = () => {
   return (
@@ -72,7 +73,7 @@ const PricingSection = () => {
                 ))}
               </ul>
               <a
-                href="https://wa.me/919732443744"
+                href={whatsappLink(`the ${plan.name} care plan`)}
                 target="_blank"
                 rel="noreferrer"
                 className={`mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-semibold transition hover:opacity-90 ${
