@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { ArrowRight, Check } from "lucide-react";
 import { serviceGridData } from "../../data/homeData";
 import SectionHeading from "../common/SectionHeading";
@@ -50,9 +51,12 @@ const ServicesGrid = ({ activeSlug }) => {
                 <div className="inline-flex h-14 w-14 items-center justify-center rounded-xl bg-[#e5f3ef] text-[#0d7055]">
                   <Icon className="h-7 w-7" />
                 </div>
-                <div className="mt-3 text-[13.5px] font-bold leading-tight">
+                <Link
+                  to={`/services/${item.slug}`}
+                  className="mt-3 text-[13.5px] font-bold leading-tight hover:text-[#0d7055] hover:underline"
+                >
                   {item.title}
-                </div>
+                </Link>
                 <div className="mt-1 text-xs text-[#1a1a1a]/60 flex-1">
                   {item.desc}
                 </div>
@@ -79,9 +83,12 @@ const ServicesGrid = ({ activeSlug }) => {
                       <Icon className="h-7 w-7" />
                     </div>
                     <div>
-                      <div className="text-[15px] font-bold leading-tight">
+                      <Link
+                        to={`/services/${item.slug}`}
+                        className="text-[15px] font-bold leading-tight hover:text-[#0d7055] hover:underline"
+                      >
                         {item.title}
-                      </div>
+                      </Link>
                       <div className="mt-1 text-xs text-[#1a1a1a]/60">
                         {item.desc}
                       </div>
@@ -95,7 +102,7 @@ const ServicesGrid = ({ activeSlug }) => {
                       </li>
                     ))}
                   </ul>
-                  <ContactLink />
+                  <ContactLink topic={item.title} />
                 </div>
               );
             })}

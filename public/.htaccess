@@ -32,10 +32,12 @@ DirectorySlash Off
   RewriteRule ^home-nursing-care-in-kolkata/?$ https://www.healthcross.org/services/nursing-care [R=301,L]
   # Temporary (302) until the bedridden-patient article is restored.
   RewriteRule ^home-care-bedridden-patient-kolkata/?$ https://www.healthcross.org/services/nursing-care [R=302,L]
-  # Temporary (302) until an ICU-at-home page exists.
-  RewriteRule ^critical-care-nursing-at-home-in-kolkata/?$ https://www.healthcross.org/services/critical-care-technologist [R=302,L]
-  # Renamed service (also handled in the app: legacyServiceSlugs).
-  RewriteRule ^services/injection-pushing/?$ https://www.healthcross.org/services/drug-administration [R=301,L]
+  RewriteRule ^critical-care-nursing-at-home-in-kolkata/?$ https://www.healthcross.org/services/critical-care-setup [R=301,L]
+  # Renamed and merged services (also handled in the app: legacyServiceSlugs).
+  # "(\.html|/)?" sends every form of the old URL there in one hop.
+  RewriteRule ^services/injection-pushing(\.html|/)?$ https://www.healthcross.org/services/drug-administration [R=301,L]
+  RewriteRule ^services/doctor-on-call(\.html|/)?$ https://www.healthcross.org/services/doctor-home-visit [R=301,L]
+  RewriteRule ^services/physiotherapy-at-home(\.html|/)?$ https://www.healthcross.org/services/physiotherapy [R=301,L]
 
   # -- Canonical URL form (301) -------------------------------------------
   # "/index.html" -> "/"

@@ -1,4 +1,4 @@
-import { serviceCardsData, serviceGridData } from "./data/homeData";
+import { serviceSlugs } from "./data/services";
 import { blogs } from "./data/blogs";
 import { postPath, toIsoDate } from "./components/blog/blogUtils";
 import { legalPages } from "./data/legalPages";
@@ -13,7 +13,7 @@ export const publicRoutes = [
   { path: "/" },
   { path: "/about" },
   { path: "/services" },
-  ...[...serviceCardsData, ...serviceGridData].map((s) => ({ path: `/services/${s.slug}` })),
+  ...serviceSlugs.map((slug) => ({ path: `/services/${slug}` })),
   { path: "/subscription" },
   { path: "/contact" },
   { path: "/blogs" },

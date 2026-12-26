@@ -18,7 +18,6 @@ import {
   HeartPulse,
   PersonStanding,
   Phone,
-  PhoneCall,
   Scan,
   Siren,
   SlidersHorizontal,
@@ -74,7 +73,9 @@ export const serviceCardsData = [
     highlights: ["Continuous monitoring", "Ventilator support", "Specialist nurses"],
   },
   {
-    slug: "physiotherapy-at-home",
+    // Same page as the grid's "Physiotherapy" (/services/physiotherapy);
+    // the old /services/physiotherapy-at-home URL redirects there.
+    slug: "physiotherapy",
     image:serviceImg3,
     badge: "Physiotherapy",
     title: "Physiotherapy at Home",
@@ -168,20 +169,16 @@ export const statsData = [
   { value: "3+", label: "Years excellence" },
 ];
 
-// `slug` is the service's own URL: /services/<slug> opens the Services page
-// and scrolls to that card in the grid. Keep slugs stable once live.
+// `slug` is the service's own URL: /services/<slug> is that service's page
+// (src/pages/ServicePage.jsx). Keep slugs stable once live; a page that is
+// retired or merged needs an entry in legacyServiceSlugs and a 301 in
+// public/.htaccess and public/_redirects.
 export const serviceGridData = [
   {
     icon: Stethoscope,
     slug: "doctor-home-visit",
     title: "Doctor Home Visit",
     desc: "Doctor on call for home visits across Kolkata — consultation at your doorstep.",
-  },
-  {
-    icon: PhoneCall,
-    slug: "doctor-on-call",
-    title: "Doctor on Call",
-    desc: "Speak to a doctor over the phone for medical advice and care guidance, 24×7.",
   },
   {
     icon: Siren,
@@ -314,4 +311,7 @@ export const serviceGridData = [
 // Old service URLs that moved: /services/<old> redirects to /services/<new>.
 export const legacyServiceSlugs = {
   "injection-pushing": "drug-administration",
+  // Merged into overlapping pages.
+  "doctor-on-call": "doctor-home-visit",
+  "physiotherapy-at-home": "physiotherapy",
 };
