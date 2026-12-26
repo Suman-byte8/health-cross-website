@@ -1,5 +1,6 @@
 import { ExternalLink, Quote, Star } from "lucide-react";
-import { googleRatingSummary, googleReviews } from "../../data/googleReviews";
+import { confirmedGoogleRating, googleRatingSummary, googleReviews } from "../../data/googleReviews";
+import { PostDate } from "../blog/BlogCard";
 
 const StarRow = ({ count = 5, className = "h-4 w-4" }) => (
   <div className="flex gap-0.5" aria-hidden="true">
@@ -13,41 +14,38 @@ const StarRow = ({ count = 5, className = "h-4 w-4" }) => (
 );
 
 const GoogleReviewsSection = () => {
-  const { rating, outOf, reviewCount, profileUrl } = googleRatingSummary;
+  const confirmed = confirmedGoogleRating();
+  const { searchUrl } = googleRatingSummary;
 
   return (
     <section id="google-reviews" className="bg-white py-10 lg:py-12">
       <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
         <div className="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden">
-          {/* Trust bar */}
+          {/* Trust bar. The rating figure appears only once the client has
+              confirmed the rating, its count, the date checked and the link. */}
           <div className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between lg:p-8">
             <div className="flex items-center gap-4">
               <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#e5f3ef] text-[#0d7055] text-xl font-bold">
                 G
               </div>
               <div>
-                <div className="flex items-baseline gap-2">
-                  <span className="text-2xl font-bold text-[#1a1a1a]">{rating.toFixed(1)}</span>
-                  <span className="text-sm text-[#1a1a1a]/50">/ {outOf}</span>
-                </div>
-                <div className="mt-1 flex items-center gap-2">
-                  <StarRow count={Math.round(rating)} />
-                  <span className="text-xs font-semibold text-[#1a1a1a]/60">
-                    {reviewCount
-                      ? `${reviewCount} Google reviews`
-                      : "Google reviews"}
-                  </span>
-                </div>
+                <div className="text-lg font-bold text-[#1a1a1a]">Reviews on Google</div>
+                {confirmed && (
+                  <p className="mt-1 text-sm text-[#1a1a1a]/70">
+                    Rated {confirmed.rating.toFixed(1)} out of {confirmed.outOf} from{" "}
+                    {confirmed.ratingCount} Google ratings (checked <PostDate date={confirmed.checkedOn} />).
+                  </p>
+                )}
               </div>
             </div>
 
             <a
-              href={profileUrl}
+              href={confirmed ? confirmed.profileUrl : searchUrl}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0d7055] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0a5243] shrink-0"
             >
-              View all reviews on Google <ExternalLink className="h-4 w-4" />
+              {confirmed ? "View all reviews on Google" : "Find us on Google"} <ExternalLink className="h-4 w-4" />
             </a>
           </div>
         </div>

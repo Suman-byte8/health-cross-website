@@ -12,6 +12,7 @@ import { legalPages } from "./data/legalPages";
 export const publicRoutes = [
   { path: "/" },
   { path: "/about" },
+  { path: "/our-doctors" },
   { path: "/services" },
   ...serviceSlugs.map((slug) => ({ path: `/services/${slug}` })),
   { path: "/subscription" },

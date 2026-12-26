@@ -10,7 +10,7 @@ const columns = [
     links: [
       { label: 'Home', to: '/' },
       { label: 'About Us', to: '/about' },
-      { label: 'Clinical Team', to: '/#wellness' },
+      { label: 'Our Doctors', to: '/our-doctors' },
       { label: 'Subscription', to: '/subscription' },
       { label: 'Contact', to: '/contact' },
     ],

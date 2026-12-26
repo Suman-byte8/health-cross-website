@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { confirmedGoogleRating } from "../../data/googleReviews";
 import { CALL_DISPLAY, CALL_HREF, WHATSAPP_DISPLAY, whatsappLink } from "../../utils/contact";
 import {
   ArrowRight,
@@ -21,8 +22,11 @@ const quickActions = [
   { icon: Phone, label: "Call Now", hint: CALL_DISPLAY, href: CALL_HREF },
   { icon: MessageCircle, label: "WhatsApp Us", hint: WHATSAPP_DISPLAY, href: whatsappLink("home health care in Kolkata"), external: true },
   { icon: LayoutGrid, label: "Explore More", hint: "Our services", to: "/services" },
-  { icon: Users, label: "Clinical Team", hint: "Meet our doctors", to: "/#wellness" },
+  { icon: Users, label: "Clinical Team", hint: "Meet our doctors", to: "/our-doctors" },
 ];
+
+// Shown only once the client has confirmed rating, count, date and link.
+const googleRating = confirmedGoogleRating();
 
 const HeroSection = () => {
   const [heroReady, setHeroReady] = useState(false);
@@ -97,9 +101,17 @@ const HeroSection = () => {
                 <span className="flex items-center gap-1.5">
                   <MapPin className="h-3.5 w-3.5" /> Jessore Road, Kolkata
                 </span>
-                <span className="flex items-center gap-1.5">
-                  <Star className="h-3.5 w-3.5 fill-[#d4a574] text-[#d4a574]" /> 5.0 Google Rating
-                </span>
+                {googleRating && (
+                  <a
+                    href={googleRating.profileUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-1.5 hover:text-[#0d7055]"
+                  >
+                    <Star className="h-3.5 w-3.5 fill-[#d4a574] text-[#d4a574]" />
+                    {googleRating.rating.toFixed(1)} on Google ({googleRating.ratingCount} ratings)
+                  </a>
+                )}
               </div>
 
               <div className="mt-6 flex items-center gap-3">

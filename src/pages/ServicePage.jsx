@@ -200,6 +200,12 @@ export default function ServicePage({ slug }) {
                     </li>
                   ))}
                 </ul>
+                <Link
+                  to="/our-doctors"
+                  className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#0d7055] transition hover:gap-3"
+                >
+                  See our full clinical team <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
               </div>
             )}
           </div>
