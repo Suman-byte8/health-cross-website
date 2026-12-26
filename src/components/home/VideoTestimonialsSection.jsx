@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { Play } from "lucide-react";
 import { videoTestimonials } from "../../data/videoTestimonials";
 import { mediaVideos } from "../../data/mediaVideos";
@@ -21,36 +21,14 @@ const rawVideos = [...videoTestimonials, ...mediaVideos];
 const allVideos = rawVideos.filter((item) => item.video && !item.placeholder);
 const testimonials = allVideos.filter((item) => item.type === "testimonial");
 const availableTypes = [...new Set(allVideos.map((item) => item.type))];
-const featuredTestimonial = testimonials[0];
 
-const VideoTestimonialsSection = ({ onAutoPopupClose }) => {
+// Videos open only when the visitor taps one; nothing opens by itself.
+const VideoTestimonialsSection = () => {
   const [filter, setFilter] = useState("all");
   const [activeVideo, setActiveVideo] = useState(null);
-  const [isAutoPopup, setIsAutoPopup] = useState(false);
-  const manuallyOpenedVideo = useRef(false);
 
-  useEffect(() => {
-    if (!featuredTestimonial) return undefined;
-
-    const timer = window.setTimeout(() => {
-      if (manuallyOpenedVideo.current) return;
-      setIsAutoPopup(true);
-      setActiveVideo(featuredTestimonial);
-    }, 2500);
-
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  const openVideo = (item) => {
-    manuallyOpenedVideo.current = true;
-    setActiveVideo(item);
-  };
-
-  const closeVideo = () => {
-    setActiveVideo(null);
-    if (isAutoPopup) onAutoPopupClose?.();
-    setIsAutoPopup(false);
-  };
+  const openVideo = (item) => setActiveVideo(item);
+  const closeVideo = () => setActiveVideo(null);
 
   const visibleVideos = useMemo(
     () => (filter === "all" ? allVideos : allVideos.filter((v) => v.type === filter)),
