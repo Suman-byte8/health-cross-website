@@ -9,10 +9,6 @@ export const pushEvent = (event, params) => {
   window.dataLayer.push({ event, ...params });
 };
 
-// Pushed once, only after the lead endpoint has confirmed the save.
-export const trackLead = ({ service, area, page_path }) =>
-  pushEvent("generate_lead", { service, area, page_path });
-
 const serviceForLink = (link) => {
   if (link.dataset.service) return link.dataset.service;
   const match = window.location.pathname.match(/^\/services\/([^/]+)/);

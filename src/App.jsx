@@ -13,19 +13,13 @@ import LegalPage from './pages/LegalPage.jsx'
 import OurDoctors from './pages/OurDoctors.jsx'
 import Footer from './components/Footer.jsx'
 import FloatingActions from './components/common/FloatingActions.jsx'
-import { captureAttribution } from './utils/attribution.js'
 import { installWhatsappTracking } from './utils/tracking.js'
 
 // Handles both "scroll to top on route change" and "scroll to the target
 // section when a link carries a hash" (e.g. Navbar's Clinical Team link,
 // which can point at a section such as /#wellness from anywhere in the site).
 function ScrollToTop() {
-  const { pathname, hash, search } = useLocation()
-
-  // Keep ad click IDs and UTM tags from any landing page for the lead form.
-  useEffect(() => {
-    captureAttribution(search)
-  }, [search])
+  const { pathname, hash } = useLocation()
 
   useEffect(() => {
     if (hash) {

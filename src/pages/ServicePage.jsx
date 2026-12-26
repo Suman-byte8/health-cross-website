@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { AlertTriangle, ArrowRight, Check, IndianRupee, MessageCircle, Phone } from "lucide-react";
 import Seo from "../components/common/Seo";
 import PageHeader from "../components/common/PageHeader";
-import LeadForm from "../components/common/LeadForm";
 import FaqSection from "../components/common/FaqSection";
 import ReviewInfo from "../components/common/ReviewInfo";
 import JsonLd from "../components/blog/JsonLd";
@@ -65,7 +64,7 @@ const CheckList = ({ items }) => (
 );
 
 // /services/<slug>, in this order: H1, direct answer, call and WhatsApp,
-// lead form, starting price, what is included, who it suits, how it works,
+// contact card, starting price, what is included, who it suits, how it works,
 // relevant clinicians, FAQs, related services. Sections with no content
 // (e.g. copy still awaiting medical review) are left out.
 export default function ServicePage({ slug }) {
@@ -127,7 +126,29 @@ export default function ServicePage({ slug }) {
           </div>
 
           <div className="lg:sticky lg:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
-            <LeadForm service={service.title} question={service.question} />
+            <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-lg">
+              <h2 className="text-[15px] font-bold text-[#1a1a1a]">Talk to our care team</h2>
+              <p className="mt-1 text-sm text-[#1a1a1a]/65">
+                Call or WhatsApp us about {service.title.toLowerCase()}, 24×7.
+              </p>
+              <div className="mt-4 grid gap-2">
+                <a
+                  href={CALL_HREF}
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#0d7055] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#0a5243]"
+                >
+                  <Phone className="h-4 w-4" /> Call {CALL_DISPLAY}
+                </a>
+                <a
+                  href={whatsappLink(service.title)}
+                  data-service={service.title}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#25D366] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#1eb855]"
+                >
+                  <MessageCircle className="h-4 w-4" /> WhatsApp us
+                </a>
+              </div>
+            </div>
           </div>
 
           <div className="space-y-10 lg:col-start-1">

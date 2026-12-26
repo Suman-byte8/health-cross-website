@@ -2,7 +2,6 @@
 //
 // Live now (layout and client-specified wording):
 //   h1        the page's H1. Default: "<service title> in Kolkata".
-//   question  the lead form's service-specific question: { label, options }.
 //   clinicians  specialty ids (src/data/doctors.jsx) whose clinicians are
 //             listed on the page. Only where the specialty clearly matches.
 //   related   slugs of related services, linked at the foot of the page.
@@ -27,18 +26,8 @@
 // Never put placeholder text, guessed prices or unverified claims here; the
 // build refuses "[placeholder]"-style text.
 
-const startQuestion = {
-  label: "When do you need care to start?",
-  options: ["Today", "In the next few days", "Planning ahead"],
-};
-const testQuestion = {
-  label: "When would you like the test?",
-  options: ["Today", "Tomorrow", "Later this week"],
-};
-
 const service = (fields) => ({
   h1: "",
-  question: startQuestion,
   clinicians: [],
   related: [],
   price: null,
@@ -51,7 +40,6 @@ const service = (fields) => ({
 export const serviceDetails = {
   "doctor-home-visit": service({
     h1: "Doctor home visit in Kolkata",
-    question: { label: "When do you need the doctor?", options: ["Now", "Today", "Tomorrow or later"] },
     clinicians: ["general-medicine"],
     related: ["nursing-care", "home-blood-collection", "ecg-holter-at-home"],
     draft: {
@@ -103,7 +91,6 @@ export const serviceDetails = {
     // Client input "use the word aya?" was not given, so the H1 says
     // "patient attendant" only.
     h1: "24x7 patient attendant service in Kolkata",
-    question: { label: "Which shift?", options: ["12 hours day", "12 hours night", "24 hours"] },
     related: ["nursing-care", "elder-care-at-home", "hospital-bed-support"],
     draft: {
       answer:
@@ -150,10 +137,6 @@ export const serviceDetails = {
 
   "nursing-care": service({
     h1: "Home nursing in Kolkata, for one visit or round the clock",
-    question: {
-      label: "What do you need?",
-      options: ["Injection or IV", "Dressing", "Catheter or tube care", "Nursing shift"],
-    },
     related: ["drug-administration", "medical-procedures", "medical-attendant"],
     draft: {
       answer:
@@ -200,7 +183,6 @@ export const serviceDetails = {
 
   "critical-care-setup": service({
     h1: "ICU setup at home in Kolkata, planned with your doctor",
-    question: { label: "Where is the patient now?", options: ["In hospital", "At home"] },
     clinicians: ["general-medicine"],
     related: ["critical-care-technologist", "cpap-bipap-ventilation", "hospital-bed-support"],
     draft: {
@@ -321,7 +303,6 @@ export const serviceDetails = {
   }),
 
   "emergency-home-care": service({
-    question: { label: "When do you need care?", options: ["Now", "Today", "Planning ahead"] },
     related: ["ambulance-service", "doctor-home-visit", "nursing-care"],
     draft: {
       answer:
@@ -463,7 +444,6 @@ export const serviceDetails = {
   }),
 
   "ecg-holter-at-home": service({
-    question: testQuestion,
     clinicians: ["cardiology"],
     related: ["doctor-home-visit", "home-blood-collection", "portable-x-ray"],
     draft: {
@@ -498,7 +478,6 @@ export const serviceDetails = {
   }),
 
   "ncv-emg": service({
-    question: testQuestion,
     clinicians: ["neurology"],
     related: ["eeg", "doctor-home-visit", "physiotherapy"],
     draft: {
@@ -533,7 +512,6 @@ export const serviceDetails = {
   }),
 
   eeg: service({
-    question: testQuestion,
     clinicians: ["neurology"],
     related: ["ncv-emg", "doctor-home-visit", "ecg-holter-at-home"],
     draft: {
@@ -568,7 +546,6 @@ export const serviceDetails = {
   }),
 
   uroflowmetry: service({
-    question: testQuestion,
     related: ["home-blood-collection", "doctor-home-visit", "nursing-care"],
     draft: {
       answer:
@@ -602,7 +579,6 @@ export const serviceDetails = {
   }),
 
   "home-blood-collection": service({
-    question: testQuestion,
     related: ["doctor-home-visit", "ecg-holter-at-home", "uroflowmetry"],
     draft: {
       answer:
@@ -668,7 +644,6 @@ export const serviceDetails = {
   }),
 
   "ambulance-service": service({
-    question: { label: "When is the ambulance needed?", options: ["Now", "Later today", "Another day"] },
     related: ["emergency-home-care", "critical-care-setup", "doctor-home-visit"],
     draft: {
       answer:
@@ -701,7 +676,6 @@ export const serviceDetails = {
   }),
 
   "portable-x-ray": service({
-    question: testQuestion,
     related: ["doctor-home-visit", "ecg-holter-at-home", "home-blood-collection"],
     draft: {
       answer:
@@ -768,10 +742,6 @@ export const serviceDetails = {
   }),
 
   "drug-administration": service({
-    question: {
-      label: "What do you need?",
-      options: ["Injection", "IV drip or infusion", "Blood transfusion"],
-    },
     related: ["nursing-care", "medical-procedures", "home-blood-collection"],
     draft: {
       answer:

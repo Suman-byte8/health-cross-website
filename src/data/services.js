@@ -22,7 +22,6 @@ export const getService = (slug) => {
     summary: card?.description ?? item.desc,
     icon: item?.icon ?? card.icon,
     h1: details.h1 || `${item?.title ?? card.title} in Kolkata`,
-    question: details.question,
     clinicians: details.clinicians ?? [],
     related: (details.related ?? []).filter((s) => s !== slug && serviceSlugs.includes(s)),
     price: typeof details.price?.amount === "number" ? details.price : null,

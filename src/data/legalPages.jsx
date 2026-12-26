@@ -1,9 +1,9 @@
 // Privacy Policy and Terms of Use.
 //
 // DRAFTS FOR THE CLIENT'S LEGAL REVIEW. They describe only what the website
-// actually does today (the lead form, Google Sheets, email to the care team,
-// WhatsApp and phone links, Google Tag Manager, Google Analytics and Google
-// Ads tags). They do not state a retention period, a grievance officer,
+// actually does today (the Contact page form that opens WhatsApp, WhatsApp
+// and phone links, Google Tag Manager, Google Analytics and Google Ads
+// tags). Update them if a form that stores details is added. They do not state a retention period, a grievance officer,
 // governing law or any commitment the client has not confirmed.
 //
 // While `approved` is false the page shows a "Draft" notice, is marked
@@ -15,7 +15,7 @@ export const legalPages = {
     path: "/privacy",
     title: "Privacy Policy",
     description:
-      "How Health Cross Organization uses the details you share through this website: the callback form, phone calls and WhatsApp.",
+      "How Health Cross Organization uses the details you share with us through this website, by phone and on WhatsApp.",
     approved: false,
     lastUpdated: "",
     sections: [
@@ -26,42 +26,28 @@ export const legalPages = {
         ],
       },
       {
-        heading: "What we collect through the callback form",
+        heading: "The callback form",
         body: [
-          "When you ask for a callback we receive your name, mobile number, area or locality, the service you are interested in and your answer to one short question about it (for example, when you need care).",
-          "With it we receive technical details about the request: the page you sent it from, the time it was sent and, if you arrived from an advertisement or a tracked link, the advertising click identifiers (gclid, gbraid, wbraid) and campaign tags (utm_source, utm_medium, utm_campaign, utm_term, utm_content) that came with the visit. These identifiers and tags are kept in your browser's local storage for up to 90 days so that a request sent from another page still carries them.",
-          "The form does not ask for a diagnosis or medical reports. Please do not include them; our team will ask what is needed on the call.",
-        ],
-      },
-      {
-        heading: "How we use it",
-        body: [
-          "We use these details to call you back, to arrange the care you asked about and to understand which of our pages and advertisements bring requests.",
-        ],
-      },
-      {
-        heading: "Where it is stored and who sees it",
-        body: [
-          "Each request is saved to a Google Sheet that only our team can open, and a copy is emailed to our care team. Google provides these services to us.",
-          "We do not sell your details.",
+          "The callback form on our Contact page does not store anything on this website. When you send it, it opens WhatsApp with your name, phone number and the service you chose written into a message, which you can read before you send it.",
         ],
       },
       {
         heading: "Phone calls and WhatsApp",
         body: [
-          "If you call us or message us on WhatsApp, we receive your number and what you tell us. WhatsApp messages are handled by WhatsApp under its own privacy policy.",
+          "If you call us or message us on WhatsApp, we receive your number and what you tell us. We use it to reply and to arrange the care you ask about. WhatsApp messages are handled by WhatsApp under its own privacy policy.",
+          "We do not sell your details.",
         ],
       },
       {
         heading: "Analytics and advertising tags",
         body: [
-          "This website uses Google Tag Manager, which loads Google Analytics and Google Ads tags. They use cookies and similar technologies to measure visits and to record when a callback request or a WhatsApp tap happens. Your name and mobile number are never sent to these tags.",
+          "This website uses Google Tag Manager, which loads Google Analytics and Google Ads tags. They use cookies and similar technologies to measure visits and to record when a WhatsApp tap happens. Your name and mobile number are never sent to these tags.",
         ],
       },
       {
         heading: "Your choices",
         body: [
-          "You can ask us to see, correct or delete the details you sent through this website by writing to care@healthcross.org or calling 74390 36203.",
+          "You can ask us to see, correct or delete the details you have shared with us by writing to care@healthcross.org or calling 74390 36203.",
         ],
       },
     ],
@@ -70,7 +56,7 @@ export const legalPages = {
     path: "/terms",
     title: "Terms of Use",
     description:
-      "The terms for using the Health Cross Organization website, its callback form and its contact links.",
+      "The terms for using the Health Cross Organization website and its contact links.",
     approved: false,
     lastUpdated: "",
     sections: [
@@ -95,7 +81,7 @@ export const legalPages = {
       {
         heading: "Callback requests",
         body: [
-          "Sending the callback form is a request for us to contact you. It is not a booking until our team confirms the details with you.",
+          "A callback request, by phone, WhatsApp or the Contact page form, is a request for us to contact you. It is not a booking until our team confirms the details with you.",
           "Please give your own details, or those of a person who has agreed to you sharing them.",
         ],
       },
