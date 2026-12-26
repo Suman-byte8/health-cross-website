@@ -1,3 +1,9 @@
 # Netlify (preview builds only; the live site uses public/.htaccess).
 # Netlify serves /about from about.html and returns 404.html with a 404
 # status for unknown URLs on its own, so there is no catch-all rule here.
+
+# Old URLs, matching public/.htaccess.
+/home-nursing-care-in-kolkata              /services/nursing-care              301
+/home-care-bedridden-patient-kolkata       /services/nursing-care              302
+/critical-care-nursing-at-home-in-kolkata  /services/critical-care-technologist 302
+/services/injection-pushing                /services/drug-administration       301

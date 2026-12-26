@@ -28,6 +28,15 @@ DirectorySlash Off
   RewriteEngine On
   RewriteBase /
 
+  # -- Old URLs (first, so even http://healthcross.org/... takes one hop) --
+  RewriteRule ^home-nursing-care-in-kolkata/?$ https://www.healthcross.org/services/nursing-care [R=301,L]
+  # Temporary (302) until the bedridden-patient article is restored.
+  RewriteRule ^home-care-bedridden-patient-kolkata/?$ https://www.healthcross.org/services/nursing-care [R=302,L]
+  # Temporary (302) until an ICU-at-home page exists.
+  RewriteRule ^critical-care-nursing-at-home-in-kolkata/?$ https://www.healthcross.org/services/critical-care-technologist [R=302,L]
+  # Renamed service (also handled in the app: legacyServiceSlugs).
+  RewriteRule ^services/injection-pushing/?$ https://www.healthcross.org/services/drug-administration [R=301,L]
+
   # -- Canonical URL form (301) -------------------------------------------
   # "/index.html" -> "/"
   RewriteCond %{THE_REQUEST} \s/+index\.html[?\s]
