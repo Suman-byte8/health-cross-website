@@ -1,24 +1,16 @@
-import { useEffect } from "react";
+import { useContext, useEffect } from "react";
+import { HeadContext } from "./headContext";
+import { SITE_NAME, absoluteUrl } from "../../siteConfig";
 
-const SITE_NAME = "Health Cross Organization";
-
-function upsertMeta(name, content) {
-  if (!content) return;
-  let tag = document.querySelector(`meta[name="${name}"]`);
-  if (!tag) {
-    tag = document.createElement("meta");
-    tag.setAttribute("name", name);
-    document.head.appendChild(tag);
+function upsertMeta(attr, key, content) {
+  let tag = document.querySelector(`meta[${attr}="${key}"]`);
+  if (!content) {
+    tag?.remove();
+    return;
   }
-  tag.setAttribute("content", content);
-}
-
-function upsertOgMeta(property, content) {
-  if (!content) return;
-  let tag = document.querySelector(`meta[property="${property}"]`);
   if (!tag) {
     tag = document.createElement("meta");
-    tag.setAttribute("property", property);
+    tag.setAttribute(attr, key);
     document.head.appendChild(tag);
   }
   tag.setAttribute("content", content);
@@ -26,6 +18,10 @@ function upsertOgMeta(property, content) {
 
 function upsertCanonical(href) {
   let link = document.querySelector('link[rel="canonical"]');
+  if (!href) {
+    link?.remove();
+    return;
+  }
   if (!link) {
     link = document.createElement("link");
     link.setAttribute("rel", "canonical");
@@ -34,27 +30,43 @@ function upsertCanonical(href) {
   link.setAttribute("href", href);
 }
 
-/**
- * Lightweight per-page SEO helper. The project has no existing SEO/head
- * library, so this avoids adding a new dependency: it just keeps
- * document.title, the meta description and canonical URL in sync with the
- * current route on mount/update.
- */
-const Seo = ({ title, description, path = "", image, type = "website" }) => {
-  useEffect(() => {
-    document.title = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
-    upsertMeta("description", description);
-    upsertOgMeta("og:title", title ? `${title} | ${SITE_NAME}` : SITE_NAME);
-    upsertOgMeta("og:description", description);
-    upsertOgMeta("og:type", type);
+// Everything the page's <head> needs, computed the same way at build time
+// and in the browser. `path` is the page's own URL path; leave it out (as
+// the 404 page does) for a page that must not have a canonical URL.
+function headTags({ title, description, path, image, type = "website", noindex = false }) {
+  const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
+  return {
+    title: fullTitle,
+    description,
+    url: path ? absoluteUrl(path) : null,
+    image: image ? absoluteUrl(image) : null,
+    type,
+    noindex,
+  };
+}
 
-    if (typeof window !== "undefined") {
-      const url = `${window.location.origin}${path}`;
-      upsertCanonical(url);
-      upsertOgMeta("og:url", url);
-      if (image) upsertOgMeta("og:image", new URL(image, window.location.origin).href);
-    }
-  }, [title, description, path, image, type]);
+/**
+ * Per-page head tags. While pre-rendering, the tags are handed to the build
+ * script (through HeadContext) and written into each page's static HTML.
+ * In the browser, the live head is kept in sync as the visitor navigates.
+ */
+const Seo = (props) => {
+  const collect = useContext(HeadContext);
+  const head = headTags(props);
+  if (collect) collect(head);
+
+  const { title, description, url, image, type, noindex } = head;
+  useEffect(() => {
+    document.title = title;
+    upsertMeta("name", "description", description);
+    upsertMeta("name", "robots", noindex ? "noindex" : null);
+    upsertMeta("property", "og:title", title);
+    upsertMeta("property", "og:description", description);
+    upsertMeta("property", "og:type", type);
+    upsertMeta("property", "og:url", url);
+    if (image) upsertMeta("property", "og:image", image);
+    upsertCanonical(url);
+  }, [title, description, url, image, type, noindex]);
 
   return null;
 };

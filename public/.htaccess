@@ -1,19 +1,68 @@
-# Apache config for the Health Cross single-page app.
-# Vite copies this file from /public into dist/ on build — upload it with the
-# rest of dist/ to the web root. Assumes the site is served from "/".
+# Health Cross — Apache/LiteSpeed rules for the live site (Hostinger).
+# Shipped with every build: Vite copies this file from public/ into dist/,
+# and the deploy uploads dist/. Edit it here, not on the server.
+#
+# Pages are pre-rendered to HTML files (scripts/prerender.mjs):
+#   /about -> about.html, /services/nursing-care -> services/nursing-care.html
+# They are served at their clean URL with no redirect, matching the
+# canonical tag. Every redirect below goes straight to the final
+# https://www.healthcross.org URL, so each takes one hop.
+#
+# HTTPS: the Hostinger CDN in front of the site already redirects http to
+# https. There is deliberately no http->https rule here: behind the CDN the
+# origin can see secure requests as plain http, and such a rule would loop.
 
-# --- SPA routing: send unknown paths to index.html so React Router handles them ---
+Options -MultiViews -Indexes
+DirectoryIndex index.html
+
+# Any URL that isn't a page (or a file) gets the site's "page not found"
+# page with a real 404 status. There is no rule sending every URL to
+# index.html: unknown URLs must not look like the home page.
+ErrorDocument 404 /404.html
+
+# "/services" is both a page (services.html) and a folder (services/);
+# don't let Apache answer "/services" with a redirect to "/services/".
+DirectorySlash Off
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
 
-  # Serve real files and folders (assets, favicon, etc.) as they are
-  RewriteCond %{REQUEST_FILENAME} -f [OR]
-  RewriteCond %{REQUEST_FILENAME} -d
-  RewriteRule ^ - [L]
+  # -- Old URLs (first, so even http://healthcross.org/... takes one hop) --
+  RewriteRule ^home-nursing-care-in-kolkata/?$ https://www.healthcross.org/services/nursing-care [R=301,L]
+  # Temporary (302) until the bedridden-patient article is restored.
+  RewriteRule ^home-care-bedridden-patient-kolkata/?$ https://www.healthcross.org/services/nursing-care [R=302,L]
+  # Temporary (302) until an ICU-at-home page exists.
+  RewriteRule ^critical-care-nursing-at-home-in-kolkata/?$ https://www.healthcross.org/services/critical-care-technologist [R=302,L]
+  # Renamed service (also handled in the app: legacyServiceSlugs).
+  RewriteRule ^services/injection-pushing/?$ https://www.healthcross.org/services/drug-administration [R=301,L]
 
-  # Everything else (/about, /services, /blogs/some-post ...) -> the app
-  RewriteRule ^ index.html [L]
+  # -- Canonical URL form (301) -------------------------------------------
+  # "/index.html" -> "/"
+  RewriteCond %{THE_REQUEST} \s/+index\.html[?\s]
+  RewriteRule ^ https://www.healthcross.org/ [R=301,L]
+
+  # "/about.html" -> "/about"
+  RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)\.html[?\s]
+  RewriteCond %1 !^404$
+  RewriteRule ^ https://www.healthcross.org/%1 [R=301,L]
+
+  # "/about/" -> "/about" (only where the page exists)
+  RewriteCond %{REQUEST_FILENAME} ^(.+?)/?$
+  RewriteCond %1.html -f
+  RewriteRule ^(.+)/$ https://www.healthcross.org/$1 [R=301,L]
+
+  # healthcross.org/* -> https://www.healthcross.org/*
+  RewriteCond %{HTTP_HOST} ^healthcross\.org$ [NC]
+  RewriteRule ^ https://www.healthcross.org%{REQUEST_URI} [R=301,L]
+
+  # "/404" is not a page of its own.
+  RewriteRule ^404$ - [R=404,L]
+
+  # -- Serve pages without ".html" (internal, no redirect) -----------------
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ $1.html [L]
 </IfModule>
 
 # --- Compression ---
@@ -47,6 +96,3 @@
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
-
-# Don't list folder contents
-Options -Indexes

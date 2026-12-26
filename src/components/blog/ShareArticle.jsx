@@ -1,15 +1,25 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Check, Link2, Share2 } from "lucide-react";
 import { FOCUS_RING } from "./blogUtils";
 
 const pill = `inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-4 text-[13.5px] font-semibold text-[#122B39] transition-colors duration-200 hover:border-[#006B55]/40 hover:text-[#006B55] ${FOCUS_RING}`;
+
+// Web Share support is a browser-only fact: false in the pre-rendered HTML,
+// then the real value once the page is live (no hydration mismatch).
+const noSubscribe = () => () => {};
+const useCanNativeShare = () =>
+  useSyncExternalStore(
+    noSubscribe,
+    () => typeof navigator.share === "function",
+    () => false
+  );
 
 const ShareArticle = ({ title, url }) => {
   const [copied, setCopied] = useState(false);
   const timer = useRef(null);
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  const canNativeShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
+  const canNativeShare = useCanNativeShare();
   const enc = encodeURIComponent;
   const networks = [
     { label: "WhatsApp", href: `https://wa.me/?text=${enc(`${title} ${url}`)}` },

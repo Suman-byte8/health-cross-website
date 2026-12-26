@@ -1,7 +1,9 @@
 // Shared helpers for the blog listing (/blogs) and article (/blogs/:slug)
 // pages. Everything here works off the real posts in src/data/blogs.jsx.
 
-export const SITE_NAME = "Health Cross Organization";
+// Site name and absolute URLs come from one place, so post links and JSON-LD
+// always point at https://www.healthcross.org (also while pre-rendering).
+export { SITE_NAME, absoluteUrl } from "../../siteConfig";
 export const ALL_CATEGORIES = "all";
 export const PAGE_SIZE = 9;
 
@@ -9,9 +11,6 @@ export const FOCUS_RING =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006B55] focus-visible:ring-offset-2";
 
 export const postPath = (post) => `/blogs/${post.slug}`;
-
-export const absoluteUrl = (path) =>
-  typeof window === "undefined" ? path : new URL(path, window.location.origin).href;
 
 export const slugify = (text = "") =>
   text
@@ -45,6 +44,13 @@ export function contentBlocks(post) {
     return { ...block, id: block.id ?? (n ? `${base}-${n + 1}` : base) };
   });
 }
+
+// schema.org WebPage review properties (reviewedBy, lastReviewed) for a
+// service or blog page's JSON-LD; empty when the page has none.
+export const reviewSchema = ({ reviewedBy, lastReviewed } = {}) => ({
+  ...(reviewedBy && { reviewedBy: { "@type": "Person", name: reviewedBy } }),
+  ...(toIsoDate(lastReviewed) && { lastReviewed: toIsoDate(lastReviewed) }),
+});
 
 export function readingMinutes(blocks) {
   const text = blocks.map((b) => b.text ?? (b.items ?? []).join(" ")).join(" ");
