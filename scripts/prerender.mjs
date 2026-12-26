@@ -71,6 +71,40 @@ function buildPage(body, head, { notFound = false } = {}) {
 // Text that must never reach a live page.
 const PLACEHOLDER = /\[(?:placeholder|todo|tbd|tbc|insert|add|your)\b[^\]]*\]|lorem ipsum|\bTODO\b/i;
 
+const decodeHtml = (text) =>
+  text.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+const typesIn = (node) =>
+  node && typeof node === "object"
+    ? [...[node["@type"]].flat().filter(Boolean), ...Object.values(node).flatMap(typesIn)]
+    : [];
+
+// Every JSON-LD block must parse; FAQPage questions and answers must be the
+// ones visible on the page; no Review or AggregateRating for Health Cross.
+function checkStructuredData(html) {
+  const problems = [];
+  const visible = decodeHtml(html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " "));
+  for (const [, raw] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    let data;
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      problems.push("invalid JSON-LD");
+      continue;
+    }
+    for (const node of [data].flat()) {
+      if (node["@context"] !== "https://schema.org") problems.push("JSON-LD without @context");
+      const types = typesIn(node);
+      if (types.includes("Review") || types.includes("AggregateRating")) problems.push("Review/AggregateRating structured data");
+      if (node["@type"] === "FAQPage") {
+        for (const { name, acceptedAnswer } of node.mainEntity) {
+          if (!visible.includes(name) || !visible.includes(acceptedAnswer.text)) problems.push(`FAQ not visible on page: "${name}"`);
+        }
+      }
+    }
+  }
+  return problems;
+}
+
 // Fails the build if a page lost something crawlers rely on.
 function checkPage(path, html, head) {
   const problems = [];
@@ -83,6 +117,7 @@ function checkPage(path, html, head) {
   }
   const h1s = html.match(/<h1[\s>]/g)?.length ?? 0;
   if (h1s !== 1) problems.push(`${h1s} <h1> elements (expected 1)`);
+  problems.push(...checkStructuredData(html));
   if (problems.length) throw new Error(`Pre-render of ${path}: ${problems.join(", ")}`);
 }
 

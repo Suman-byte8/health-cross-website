@@ -17,13 +17,17 @@ import HomeIntroSection from "../components/home/HomeIntroSection";
 import FaqSection from "../components/common/FaqSection";
 import JsonLd from "../components/blog/JsonLd";
 import { absoluteUrl } from "../components/blog/blogUtils";
+import { ORG_ID } from "../siteConfig";
 import { homeFaqs } from "../data/seoContent";
 import logo from "../assets/logo.webp";
 
-// Local business details for search engines; must match the footer.
+// Local business details for search engines; must match the footer. The
+// @id is stable: service, clinician, offer and article data point at it.
+// No Review or AggregateRating is published for Health Cross.
 const businessData = () => ({
   "@context": "https://schema.org",
   "@type": "MedicalBusiness",
+  "@id": ORG_ID,
   name: "Health Cross Organization",
   description:
     "Home health care services in Kolkata: doctor home visits, nursing services at home, 24 hour elderly care, critical care, physiotherapy and emergency home health care.",

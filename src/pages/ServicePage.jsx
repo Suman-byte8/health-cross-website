@@ -10,15 +10,16 @@ import { reviewSchema } from "../components/blog/blogUtils";
 import { CALL_DISPLAY, CALL_HREF, whatsappLink } from "../utils/contact";
 import { doctors, specialties } from "../data/doctors";
 import { getService } from "../data/services";
-import { SITE_NAME, absoluteUrl } from "../siteConfig";
+import { absoluteUrl, orgRef } from "../siteConfig";
 
 // Indian digit grouping (1,00,000); same output at build time and in the browser.
 const formatRupees = (amount) => `₹${new Intl.NumberFormat("en-IN").format(amount)}`;
 
 const specialtyLabel = Object.fromEntries(specialties.map((s) => [s.id, s.label]));
 
-// schema.org Service from the same data the page shows. An Offer is only
-// included when a real starting price is shown on the page.
+// schema.org Service from the same data the page shows, provided by the
+// home page's MedicalBusiness (@id). An Offer is only included when a real
+// starting price is shown on the page.
 const serviceData = (service) => {
   const url = absoluteUrl(`/services/${service.slug}`);
   const entry = {
@@ -29,12 +30,7 @@ const serviceData = (service) => {
     description: service.answer,
     url,
     areaServed: { "@type": "City", name: "Kolkata" },
-    provider: {
-      "@type": "MedicalBusiness",
-      name: SITE_NAME,
-      url: absoluteUrl("/"),
-      telephone: "+91-7439036203",
-    },
+    provider: orgRef,
     ...(service.price && {
       offers: {
         "@type": "Offer",

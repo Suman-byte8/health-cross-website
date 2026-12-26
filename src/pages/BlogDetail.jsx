@@ -12,7 +12,6 @@ import NotFound from "./NotFound";
 import ReviewInfo from "../components/common/ReviewInfo";
 import {
   FOCUS_RING,
-  SITE_NAME,
   absoluteUrl,
   contentBlocks,
   postPath,
@@ -21,6 +20,7 @@ import {
   reviewSchema,
   toIsoDate,
 } from "../components/blog/blogUtils";
+import { orgRef } from "../siteConfig";
 
 const crumbLink = `rounded transition-colors hover:text-[#006B55] ${FOCUS_RING}`;
 
@@ -91,12 +91,8 @@ export default function BlogDetail() {
       // organisation that published the post is.
       author: post.author
         ? { "@type": "Person", name: post.author }
-        : { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") },
-      publisher: {
-        "@type": "Organization",
-        name: SITE_NAME,
-        logo: { "@type": "ImageObject", url: absoluteUrl(logo) },
-      },
+        : orgRef,
+      publisher: { ...orgRef, logo: { "@type": "ImageObject", url: absoluteUrl(logo) } },
     },
     {
       "@context": "https://schema.org",
