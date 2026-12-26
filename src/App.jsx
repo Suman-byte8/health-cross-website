@@ -13,6 +13,7 @@ import LegalPage from './pages/LegalPage.jsx'
 import Footer from './components/Footer.jsx'
 import FloatingActions from './components/common/FloatingActions.jsx'
 import { captureAttribution } from './utils/attribution.js'
+import { installWhatsappTracking } from './utils/tracking.js'
 
 // Handles both "scroll to top on route change" and "scroll to the target
 // section when a link carries a hash" (e.g. Navbar's Clinical Team link,
@@ -43,6 +44,8 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  useEffect(() => installWhatsappTracking(), [])
+
   return (
     <>
       <ScrollToTop />

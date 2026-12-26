@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { CheckCircle2, Loader2, MessageCircle, Phone } from "lucide-react";
 import { CALL_DISPLAY, CALL_HREF, whatsappLink } from "../../utils/contact";
 import { getAttribution } from "../../utils/attribution";
+import { trackLead } from "../../utils/tracking";
 import { LEAD_ENDPOINT, normalizeMobile, submitLead, validateLead } from "../../utils/leads";
 
 const inputClass =
@@ -41,7 +42,8 @@ const ContactButtons = ({ topic, className = "" }) => (
  * The lead is saved to the endpoint first. Success (thank-you, call and a
  * pre-filled WhatsApp button) shows only once the endpoint confirms the
  * save; on failure the details stay in the form with call and WhatsApp
- * buttons. `onSaved` runs once per confirmed save.
+ * buttons. Each confirmed save pushes one "generate_lead" event to the
+ * dataLayer (service, area, page_path) and calls `onSaved`.
  */
 export default function LeadForm({
   service,
@@ -117,7 +119,10 @@ export default function LeadForm({
     try {
       await submitLead(payload);
       setStatus("saved");
-      onSaved?.({ service: payload.service, area: payload.area, page_path: payload.page_path });
+      // Once per confirmed save; no name or phone number in the event.
+      const event = { service: payload.service, area: payload.area, page_path: payload.page_path };
+      trackLead(event);
+      onSaved?.(event);
     } catch {
       setStatus("failed");
     } finally {
