@@ -52,7 +52,7 @@ const HeroSection = () => {
                 {heroWords.map((word, index) => (
                   <span
                     key={word}
-                    className={`inline-block transition-all duration-500 ${
+                    className={`hero-word inline-block transition-all duration-500 ${
                       heroReady ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
                     } ${word === "Close" ? "text-[#0d7055]" : ""} ${word === "Home." ? "font-normal italic text-[#0d7055]" : ""}`}
                     style={{ transitionDelay: `${index * 80}ms` }}

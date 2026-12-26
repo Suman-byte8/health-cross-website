@@ -103,16 +103,21 @@ function useMinWidth(px) {
 }
 
 // Reveals content once it scrolls into view. Falls back to "visible" where
-// IntersectionObserver isn't available so nothing stays hidden.
+// IntersectionObserver isn't available so nothing stays hidden. Starts
+// hidden on the server and in the browser alike, so the pre-rendered HTML
+// hydrates cleanly; visitors without JavaScript get the content through the
+// <noscript> style in index.html.
 function useInView() {
   const ref = useRef(null);
-  const [inView, setInView] = useState(
-    () => typeof window === "undefined" || !("IntersectionObserver" in window)
-  );
+  const [inView, setInView] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el || inView) return undefined;
+    if (typeof IntersectionObserver === "undefined") {
+      const timer = setTimeout(() => setInView(true));
+      return () => clearTimeout(timer);
+    }
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {

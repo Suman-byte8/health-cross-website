@@ -13,14 +13,19 @@ const buildText = (message) =>
 // recent-activity messages. Can be dismissed for the rest of the visit.
 const LiveActivityBar = () => {
   const [index, setIndex] = useState(0);
-  const [text, setText] = useState(() => buildText(liveActivityMessages[0]));
+  // Filled in when the tab first appears (not during render): the random
+  // pick would differ between the pre-rendered HTML and the browser.
+  const [text, setText] = useState("");
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
     if (dismissed) return undefined;
     let hideTimer;
-    const showTimer = setTimeout(() => setVisible(true), 2500);
+    const showTimer = setTimeout(() => {
+      setText((current) => current || buildText(liveActivityMessages[index]));
+      setVisible(true);
+    }, 2500);
     const cycle = setInterval(() => {
       setVisible(false);
       hideTimer = setTimeout(() => {
