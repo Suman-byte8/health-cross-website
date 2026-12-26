@@ -6,7 +6,8 @@
 // Graph tags, body HTML and JSON-LD, so crawlers that don't run JavaScript
 // see the real page. In the browser, React hydrates the HTML in place.
 //
-// Also writes dist/sitemap.xml from the same route list.
+// Also writes dist/404.html (returned by the server, with a 404 status, for
+// any URL that isn't a page) and dist/sitemap.xml from the same route list.
 //
 // Output layout (served without ".html" by public/.htaccess):
 //   /                 -> dist/index.html
@@ -98,6 +99,16 @@ for (const { path } of publicRoutes) {
   const file = join(distDir, fileFor(path));
   await mkdir(dirname(file), { recursive: true });
   await writeFile(file, buildPage(html, head));
+}
+
+// 404.html: the app's "page not found" page, rendered for a URL no route
+// matches. Marked so the browser renders it fresh instead of hydrating: the
+// same file is served for many different URLs.
+{
+  const { html, head } = render("/this-page-does-not-exist");
+  checkPage("404.html", html, head);
+  if (head.url || !head.noindex) throw new Error("404.html must be noindex with no canonical");
+  await writeFile(join(distDir, "404.html"), buildPage(html, head, { notFound: true }));
 }
 
 // sitemap.xml: exactly the pages just written, at their canonical URLs.

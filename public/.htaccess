@@ -15,6 +15,11 @@
 Options -MultiViews -Indexes
 DirectoryIndex index.html
 
+# Any URL that isn't a page (or a file) gets the site's "page not found"
+# page with a real 404 status. There is no rule sending every URL to
+# index.html: unknown URLs must not look like the home page.
+ErrorDocument 404 /404.html
+
 # "/services" is both a page (services.html) and a folder (services/);
 # don't let Apache answer "/services" with a redirect to "/services/".
 DirectorySlash Off
@@ -41,6 +46,9 @@ DirectorySlash Off
   # healthcross.org/* -> https://www.healthcross.org/*
   RewriteCond %{HTTP_HOST} ^healthcross\.org$ [NC]
   RewriteRule ^ https://www.healthcross.org%{REQUEST_URI} [R=301,L]
+
+  # "/404" is not a page of its own.
+  RewriteRule ^404$ - [R=404,L]
 
   # -- Serve pages without ".html" (internal, no redirect) -----------------
   RewriteCond %{REQUEST_FILENAME} !-f

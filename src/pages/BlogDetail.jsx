@@ -8,6 +8,7 @@ import ShareArticle from "../components/blog/ShareArticle";
 import RelatedArticles from "../components/blog/RelatedArticles";
 import BlogConsultationCTA from "../components/blog/BlogConsultationCTA";
 import JsonLd from "../components/blog/JsonLd";
+import NotFound from "./NotFound";
 import {
   FOCUS_RING,
   SITE_NAME,
@@ -63,25 +64,7 @@ export default function BlogDetail() {
   const { slug } = useParams();
   const post = blogs.find((p) => p.slug === slug);
 
-  if (!post) {
-    return (
-      <div className="bg-[#F8FAFC] text-[#122B39]">
-        <Seo title="Article not found" description="This article may have moved or the link is incorrect." path={`/blogs/${slug}`} />
-        <div className="mx-auto max-w-[720px] px-5 py-20 text-center sm:px-8">
-          <h1 className="ct-display text-[28px] font-bold text-[#073B56]">Article not found</h1>
-          <p className="mt-3 text-[15px] text-[#556479]">
-            This article may have moved or the link is incorrect.
-          </p>
-          <Link
-            to="/blogs"
-            className={`mt-7 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#006B55] px-6 text-[14px] font-semibold text-white transition-colors hover:bg-[#08765C] ${FOCUS_RING}`}
-          >
-            <ArrowLeft aria-hidden="true" className="h-4 w-4" /> Back to All Articles
-          </Link>
-        </div>
-      </div>
-    );
-  }
+  if (!post) return <NotFound />;
 
   const blocks = contentBlocks(post);
   const toc = blocks.filter((b) => b.type === "h2");

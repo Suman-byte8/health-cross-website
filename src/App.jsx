@@ -8,6 +8,7 @@ import Subscription from './pages/Subscription.jsx'
 import Contact from './pages/Contact.jsx'
 import Blogs from './pages/Blogs.jsx'
 import BlogDetail from './pages/BlogDetail.jsx'
+import NotFound from './pages/NotFound.jsx'
 import Footer from './components/Footer.jsx'
 import FloatingActions from './components/common/FloatingActions.jsx'
 import LiveActivityBar from './components/common/LiveActivityBar.jsx'
@@ -50,6 +51,7 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/blogs" element={<Blogs />} />
           <Route path="/blogs/:slug" element={<BlogDetail />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />

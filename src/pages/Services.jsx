@@ -4,6 +4,7 @@ import CareServicesSection from "../components/home/CareServicesSection";
 import ServicesGrid from "../components/home/ServicesGrid";
 import Seo from "../components/common/Seo";
 import PageHeader from "../components/common/PageHeader";
+import NotFound from "./NotFound";
 import FaqSection from "../components/common/FaqSection";
 import { servicesFaqs } from "../data/seoContent";
 import {
@@ -22,7 +23,7 @@ const findService = (slug) => {
 
 // Rendered for both /services and /services/:serviceSlug. A service URL
 // (e.g. /services/doctor-home-visit) shows this same page, scrolls to that
-// service's card and highlights it; an unknown slug falls back to the grid.
+// service's card and highlights it; an unknown slug is a 404 page.
 export default function Services() {
   const { serviceSlug } = useParams();
   const service = serviceSlug ? findService(serviceSlug) : null;
@@ -44,7 +45,7 @@ export default function Services() {
   }
 
   if (serviceSlug && !service) {
-    return <Navigate to="/services#services-grid" replace />;
+    return <NotFound />;
   }
 
   return (
