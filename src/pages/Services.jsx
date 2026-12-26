@@ -8,6 +8,8 @@ import NotFound from "./NotFound";
 import FaqSection from "../components/common/FaqSection";
 import JsonLd from "../components/blog/JsonLd";
 import ServiceDetails from "../components/services/ServiceDetails";
+import ReviewInfo from "../components/common/ReviewInfo";
+import { reviewSchema } from "../components/blog/blogUtils";
 import { servicesFaqs } from "../data/seoContent";
 import { serviceDetails } from "../data/serviceDetails";
 import { SITE_NAME, absoluteUrl } from "../siteConfig";
@@ -26,14 +28,24 @@ const findService = (slug) => {
 };
 
 // schema.org Service for one service page, from the same data the page
-// shows. An Offer is only included when a real price is filled in.
-const serviceData = (service, details) => ({
+// shows. An Offer is only included when a real price is filled in; review
+// details (reviewedBy, lastReviewed) go on the page's WebPage entry.
+const serviceData = (service, details) => {
+  const url = absoluteUrl(`/services/${service.slug}`);
+  const review = reviewSchema(details);
+  const serviceEntry = serviceSchema(service, details, url);
+  return Object.keys(review).length > 0
+    ? [serviceEntry, { "@context": "https://schema.org", "@type": "WebPage", url, name: service.title, ...review }]
+    : serviceEntry;
+};
+
+const serviceSchema = (service, details, url) => ({
   "@context": "https://schema.org",
   "@type": "Service",
   name: service.title,
   serviceType: service.title,
   description: service.desc,
-  url: absoluteUrl(`/services/${service.slug}`),
+  url,
   areaServed: { "@type": "City", name: "Kolkata" },
   provider: {
     "@type": "MedicalBusiness",
@@ -113,6 +125,15 @@ export default function Services() {
         }
       />
       {service && <JsonLd data={serviceData(service, details)} />}
+      {service && (details.reviewedBy || details.lastReviewed) && (
+        <div className="border-b border-gray-200 bg-white">
+          <ReviewInfo
+            reviewedBy={details.reviewedBy}
+            lastReviewed={details.lastReviewed}
+            className="mx-auto max-w-[1180px] px-4 py-3 text-xs text-[#1a1a1a]/65 sm:px-6"
+          />
+        </div>
+      )}
       {service && <ServiceDetails title={service.title} details={details} />}
       <CareServicesSection activeSlug={activeSlug} />
       <ServicesGrid activeSlug={activeSlug} />

@@ -17,7 +17,9 @@ import everyLifeHasAStoryCover from "../assets/blogg/every-life-has-a-story.png"
 // Post fields: slug, title, excerpt, content, image, imageAlt (describe the
 // picture), imageWidth/imageHeight (reserve space, avoid layout shift), date,
 // optional `updated` (last real edit date), category, author (leave "" unless
-// verified — it is only shown when filled in). `content` items are plain
+// verified — it is only shown when filled in), optional `reviewedBy` (name of
+// the clinician who reviewed the post) and `lastReviewed` (date of that
+// review, e.g. "December 26, 2026"), each shown only when filled in. `content` items are plain
 // strings (paragraphs) or blocks: { type: "h2" | "h3", text } and
 // { type: "ul" | "ol", items: [...] }. Three or more h2 headings add a table
 // of contents automatically.
@@ -44,6 +46,8 @@ const posts = [
     date: "September 16, 2026",
     category: "Our Story",
     author: "",
+    reviewedBy: "",
+    lastReviewed: "",
   },
   {
     slug: "every-life-has-a-story",
@@ -80,6 +84,8 @@ const posts = [
     date: "October 22, 2026",
     category: "Our Story",
     author: "",
+    reviewedBy: "",
+    lastReviewed: "",
   },
 ];
 

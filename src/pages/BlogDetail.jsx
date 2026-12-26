@@ -9,6 +9,7 @@ import RelatedArticles from "../components/blog/RelatedArticles";
 import BlogConsultationCTA from "../components/blog/BlogConsultationCTA";
 import JsonLd from "../components/blog/JsonLd";
 import NotFound from "./NotFound";
+import ReviewInfo from "../components/common/ReviewInfo";
 import {
   FOCUS_RING,
   SITE_NAME,
@@ -17,6 +18,7 @@ import {
   postPath,
   readingMinutes,
   relatedPosts,
+  reviewSchema,
   toIsoDate,
 } from "../components/blog/blogUtils";
 
@@ -84,7 +86,7 @@ export default function BlogDetail() {
       ...(published && { datePublished: published, dateModified: modified }),
       articleSection: post.category,
       url,
-      mainEntityOfPage: { "@type": "WebPage", "@id": url },
+      mainEntityOfPage: { "@type": "WebPage", "@id": url, ...reviewSchema(post) },
       // Only a verified, named author is credited; otherwise the
       // organisation that published the post is.
       author: post.author
@@ -165,6 +167,11 @@ export default function BlogDetail() {
                 <Clock aria-hidden="true" className="h-4 w-4" /> {minutes} min read
               </span>
             </div>
+            <ReviewInfo
+              reviewedBy={post.reviewedBy}
+              lastReviewed={post.lastReviewed}
+              className="mt-3 text-[14px] text-[#556479]"
+            />
           </div>
         </header>
 

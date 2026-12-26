@@ -21,7 +21,7 @@ const root = resolve(import.meta.dirname, "..");
 const distDir = join(root, "dist");
 const serverEntry = join(root, "dist-server", "entry-server.js");
 
-const { render, publicRoutes, SITE_URL, serviceDetails } = await import(pathToFileURL(serverEntry).href);
+const { render, publicRoutes, SITE_URL, serviceDetails, blogs } = await import(pathToFileURL(serverEntry).href);
 const template = await readFile(join(distDir, "index.html"), "utf8");
 
 const escapeHtml = (value = "") =>
@@ -98,6 +98,16 @@ for (const [slug, details] of Object.entries(serviceDetails)) {
   }
   if (details.price != null && typeof details.price.amount !== "number") {
     throw new Error(`serviceDetails["${slug}"]: price.amount must be a number`);
+  }
+}
+
+// "Last reviewed" must be a real date (it is published as an ISO date).
+for (const [name, { lastReviewed }] of [
+  ...Object.entries(serviceDetails),
+  ...blogs.map((post) => [`blog ${post.slug}`, post]),
+]) {
+  if (lastReviewed && Number.isNaN(Date.parse(lastReviewed))) {
+    throw new Error(`${name}: lastReviewed "${lastReviewed}" is not a date`);
   }
 }
 

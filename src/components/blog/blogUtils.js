@@ -45,6 +45,13 @@ export function contentBlocks(post) {
   });
 }
 
+// schema.org WebPage review properties (reviewedBy, lastReviewed) for a
+// service or blog page's JSON-LD; empty when the page has none.
+export const reviewSchema = ({ reviewedBy, lastReviewed } = {}) => ({
+  ...(reviewedBy && { reviewedBy: { "@type": "Person", name: reviewedBy } }),
+  ...(toIsoDate(lastReviewed) && { lastReviewed: toIsoDate(lastReviewed) }),
+});
+
 export function readingMinutes(blocks) {
   const text = blocks.map((b) => b.text ?? (b.items ?? []).join(" ")).join(" ");
   const words = text.split(/\s+/).filter(Boolean).length;

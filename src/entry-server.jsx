@@ -11,6 +11,7 @@ import { HeadContext } from "./components/common/headContext";
 export { publicRoutes } from "./routes";
 export { SITE_URL } from "./siteConfig";
 export { serviceDetails } from "./data/serviceDetails";
+export { blogs } from "./data/blogs";
 
 export function render(url) {
   let head = null;
