@@ -152,7 +152,9 @@ function findRecentDuplicate_(sheet, lead) {
   for (var i = rows.length - 1; i >= 0; i--) {
     var received = rows[i][0] instanceof Date ? rows[i][0].getTime() : 0;
     if (now - received > DUPLICATE_WINDOW_MS) continue;
-    if (String(rows[i][4]).replace(/\D/g, '') === lead.phone && rows[i][6] === lead.service) {
+    // Stored cells may carry the apostrophe added by safeCell_.
+    var storedService = String(rows[i][6]).replace(/^'/, '');
+    if (String(rows[i][4]).replace(/\D/g, '') === lead.phone && storedService === lead.service) {
       return String(rows[i][2]);
     }
   }
