@@ -6,7 +6,11 @@ import Seo from "../components/common/Seo";
 import PageHeader from "../components/common/PageHeader";
 import NotFound from "./NotFound";
 import FaqSection from "../components/common/FaqSection";
+import JsonLd from "../components/blog/JsonLd";
+import ServiceDetails from "../components/services/ServiceDetails";
 import { servicesFaqs } from "../data/seoContent";
+import { serviceDetails } from "../data/serviceDetails";
+import { SITE_NAME, absoluteUrl } from "../siteConfig";
 import {
   legacyServiceSlugs,
   serviceCardsData,
@@ -21,6 +25,32 @@ const findService = (slug) => {
   return item ? { slug, title: item.title, desc: item.desc } : null;
 };
 
+// schema.org Service for one service page, from the same data the page
+// shows. An Offer is only included when a real price is filled in.
+const serviceData = (service, details) => ({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: service.title,
+  serviceType: service.title,
+  description: service.desc,
+  url: absoluteUrl(`/services/${service.slug}`),
+  areaServed: { "@type": "City", name: "Kolkata" },
+  provider: {
+    "@type": "MedicalBusiness",
+    name: SITE_NAME,
+    url: absoluteUrl("/"),
+    telephone: "+91-7439036203",
+  },
+  ...(typeof details.price?.amount === "number" && {
+    offers: {
+      "@type": "Offer",
+      price: details.price.amount,
+      priceCurrency: "INR",
+      ...(details.price.unit && { description: details.price.unit }),
+    },
+  }),
+});
+
 // Rendered for both /services and /services/:serviceSlug. A service URL
 // (e.g. /services/doctor-home-visit) shows this same page, scrolls to that
 // service's card and highlights it; an unknown slug is a 404 page.
@@ -28,6 +58,10 @@ export default function Services() {
   const { serviceSlug } = useParams();
   const service = serviceSlug ? findService(serviceSlug) : null;
   const activeSlug = service?.slug;
+  const details = (service && serviceDetails[service.slug]) || {};
+  // A service's own FAQs replace the general ones on its page; either way
+  // the FAQ JSON-LD is built from exactly the FAQs shown.
+  const ownFaqs = details.faqs?.length > 0 ? details.faqs : null;
 
   useEffect(() => {
     if (!activeSlug) return;
@@ -78,14 +112,24 @@ export default function Services() {
             : [{ label: "Our Services" }]
         }
       />
+      {service && <JsonLd data={serviceData(service, details)} />}
+      {service && <ServiceDetails title={service.title} details={details} />}
       <CareServicesSection activeSlug={activeSlug} />
       <ServicesGrid activeSlug={activeSlug} />
-      <FaqSection
-        title="Home care services: frequently asked questions"
-        subtitle="Post-surgery care, injections at home, elderly caretakers and more."
-        faqs={servicesFaqs}
-        className="bg-[#f4f8f6]"
-      />
+      {ownFaqs ? (
+        <FaqSection
+          title={`${service.title}: frequently asked questions`}
+          faqs={ownFaqs}
+          className="bg-[#f4f8f6]"
+        />
+      ) : (
+        <FaqSection
+          title="Home care services: frequently asked questions"
+          subtitle="Post-surgery care, injections at home, elderly caretakers and more."
+          faqs={servicesFaqs}
+          className="bg-[#f4f8f6]"
+        />
+      )}
     </div>
   );
 }

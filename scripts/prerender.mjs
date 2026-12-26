@@ -21,7 +21,7 @@ const root = resolve(import.meta.dirname, "..");
 const distDir = join(root, "dist");
 const serverEntry = join(root, "dist-server", "entry-server.js");
 
-const { render, publicRoutes, SITE_URL } = await import(pathToFileURL(serverEntry).href);
+const { render, publicRoutes, SITE_URL, serviceDetails } = await import(pathToFileURL(serverEntry).href);
 const template = await readFile(join(distDir, "index.html"), "utf8");
 
 const escapeHtml = (value = "") =>
@@ -68,9 +68,14 @@ function buildPage(body, head, { notFound = false } = {}) {
   return replaceTag(html, /<div id="root"><\/div>/, `${rootTag}${body}</div>`);
 }
 
+// Text that must never reach a live page.
+const PLACEHOLDER = /\[(?:placeholder|todo|tbd|tbc|insert|add|your)\b[^\]]*\]|lorem ipsum|\bTODO\b/i;
+
 // Fails the build if a page lost something crawlers rely on.
 function checkPage(path, html, head) {
   const problems = [];
+  const placeholder = html.match(PLACEHOLDER) ?? [head?.title, head?.description].join(" ").match(PLACEHOLDER);
+  if (placeholder) problems.push(`placeholder text "${placeholder[0]}"`);
   if (!head) problems.push("no <Seo> on the page");
   else {
     if (!head.title) problems.push("no title");
@@ -79,6 +84,21 @@ function checkPage(path, html, head) {
   const h1s = html.match(/<h1[\s>]/g)?.length ?? 0;
   if (h1s !== 1) problems.push(`${h1s} <h1> elements (expected 1)`);
   if (problems.length) throw new Error(`Pre-render of ${path}: ${problems.join(", ")}`);
+}
+
+// src/data/serviceDetails.jsx: every key must be a real service, and every
+// FAQ needs both a question and an answer.
+const servicePaths = new Set(publicRoutes.map(({ path }) => path));
+for (const [slug, details] of Object.entries(serviceDetails)) {
+  if (!servicePaths.has(`/services/${slug}`)) {
+    throw new Error(`serviceDetails: "${slug}" is not a service slug`);
+  }
+  for (const faq of details.faqs ?? []) {
+    if (!faq.q?.trim() || !faq.a?.trim()) throw new Error(`serviceDetails["${slug}"]: FAQ without q or a`);
+  }
+  if (details.price != null && typeof details.price.amount !== "number") {
+    throw new Error(`serviceDetails["${slug}"]: price.amount must be a number`);
+  }
 }
 
 await rm(join(distDir, "services"), { recursive: true, force: true });
