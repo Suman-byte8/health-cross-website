@@ -6,6 +6,8 @@
 // Graph tags, body HTML and JSON-LD, so crawlers that don't run JavaScript
 // see the real page. In the browser, React hydrates the HTML in place.
 //
+// Also writes dist/sitemap.xml from the same route list.
+//
 // Output layout (served without ".html" by public/.htaccess):
 //   /                 -> dist/index.html
 //   /about            -> dist/about.html
@@ -98,4 +100,19 @@ for (const { path } of publicRoutes) {
   await writeFile(file, buildPage(html, head));
 }
 
-console.log(`Pre-rendered ${publicRoutes.length} pages.`);
+// sitemap.xml: exactly the pages just written, at their canonical URLs.
+const sitemap = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...publicRoutes.map(
+    ({ path, lastmod }) =>
+      `  <url><loc>${escapeHtml(new URL(path, SITE_URL).href)}</loc>${
+        lastmod ? `<lastmod>${lastmod}</lastmod>` : ""
+      }</url>`
+  ),
+  "</urlset>",
+  "",
+].join("\n");
+await writeFile(join(distDir, "sitemap.xml"), sitemap);
+
+console.log(`Pre-rendered ${publicRoutes.length} pages and sitemap.xml.`);
