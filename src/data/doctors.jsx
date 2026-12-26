@@ -160,6 +160,20 @@ export const doctors = [
   { name: "Dr. Neha Shabnam", specialty: "dentistry", designation: "Consultant Dentist" },
   { name: "Dr. Priyadarshini Sannigrahi", specialty: "pediatrics", designation: "MD Pedia" },
   {
+    name: "Dr. Oindrila Mondal",
+    specialty: "gynaecology",
+    designation: "Consultant Obstetrician and Gynaecologist",
+    qualifications: [
+      "MBBS",
+      "DGO",
+      "FMAS",
+      "Diploma in Obstetrics & Gynaecology (Calcutta Medical College)",
+      "Fellowship in Minimal Access Surgery (AMASI)",
+    ],
+    interest:
+      "High-Risk Pregnancy, Infertility Management, Gynaecological Endoscopy, Adolescent Gynaecology, Menopause care",
+  },
+  {
     name: "Dr. Khooshboo Agarwal",
     specialty: "gynaecology",
     designation: "Gynaecologist",
