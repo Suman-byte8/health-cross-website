@@ -115,9 +115,12 @@ await rm(join(distDir, "services"), { recursive: true, force: true });
 await rm(join(distDir, "blogs"), { recursive: true, force: true });
 
 const titles = new Map();
-for (const { path } of publicRoutes) {
+for (const { path, noindex } of publicRoutes) {
   const { html, head } = render(path);
   checkPage(path, html, head);
+  if (Boolean(head.noindex) !== Boolean(noindex)) {
+    throw new Error(`Pre-render of ${path}: noindex is ${Boolean(head.noindex)}, routes.js says ${Boolean(noindex)}`);
+  }
   if (head.url !== new URL(path, SITE_URL).href) {
     throw new Error(`Pre-render of ${path}: canonical is ${head.url}`);
   }
@@ -145,7 +148,7 @@ for (const { path } of publicRoutes) {
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...publicRoutes.map(
+  ...publicRoutes.filter(({ noindex }) => !noindex).map(
     ({ path, lastmod }) =>
       `  <url><loc>${escapeHtml(new URL(path, SITE_URL).href)}</loc>${
         lastmod ? `<lastmod>${lastmod}</lastmod>` : ""
@@ -156,4 +159,6 @@ const sitemap = [
 ].join("\n");
 await writeFile(join(distDir, "sitemap.xml"), sitemap);
 
-console.log(`Pre-rendered ${publicRoutes.length} pages and sitemap.xml.`);
+console.log(
+  `Pre-rendered ${publicRoutes.length} pages and sitemap.xml (${publicRoutes.filter((r) => !r.noindex).length} URLs).`
+);

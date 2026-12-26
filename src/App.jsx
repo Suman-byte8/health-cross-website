@@ -9,6 +9,7 @@ import Contact from './pages/Contact.jsx'
 import Blogs from './pages/Blogs.jsx'
 import BlogDetail from './pages/BlogDetail.jsx'
 import NotFound from './pages/NotFound.jsx'
+import LegalPage from './pages/LegalPage.jsx'
 import Footer from './components/Footer.jsx'
 import FloatingActions from './components/common/FloatingActions.jsx'
 import { captureAttribution } from './utils/attribution.js'
@@ -56,6 +57,8 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/blogs" element={<Blogs />} />
           <Route path="/blogs/:slug" element={<BlogDetail />} />
+          <Route path="/privacy" element={<LegalPage page="privacy" />} />
+          <Route path="/terms" element={<LegalPage page="terms" />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

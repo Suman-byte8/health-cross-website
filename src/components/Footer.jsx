@@ -131,8 +131,8 @@ export default function Footer() {
         <div className="flex flex-col gap-3 border-t border-white/15 py-5 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
           <span>
             © 2026 Health Cross Organization. All rights reserved. •{' '}
-            <a href="#" className="hover:text-white">Privacy</a> •{' '}
-            <a href="#" className="hover:text-white">Terms</a>
+            <Link to="/privacy" className="hover:text-white">Privacy</Link> •{' '}
+            <Link to="/terms" className="hover:text-white">Terms</Link>
           </span>
           <span className="flex items-center gap-1.5">
             Made By <Heart className="h-3 w-3 fill-red-400 text-red-400" />{' '}
