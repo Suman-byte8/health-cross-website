@@ -116,6 +116,16 @@ export const doctors = [
     serviceArea: "Home Visit Expert",
   },
   {
+    name: "Dr. Pushan Bhattacharyya",
+    specialty: "general-medicine",
+    specialtyLabel: "General Physician",
+    designation: "General Physician",
+    qualifications: ["MBBS"],
+    interest: "Good In Pain Management",
+    experience: "Ex RMO Narayana Memorial Hospital",
+    hospital: "Now Attached With HINDUSTAN HEALTH POINT",
+  },
+  {
     name: "Dr. Joydeep Ghosh",
     specialty: "neurology",
     designation: "Consultant Physician & Neurologist",

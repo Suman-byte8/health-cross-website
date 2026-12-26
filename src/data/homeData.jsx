@@ -18,6 +18,7 @@ import {
   HeartPulse,
   PersonStanding,
   Phone,
+  PhoneCall,
   Scan,
   Siren,
   SlidersHorizontal,
@@ -175,6 +176,12 @@ export const serviceGridData = [
     slug: "doctor-home-visit",
     title: "Doctor Home Visit",
     desc: "Doctor on call for home visits across Kolkata — consultation at your doorstep.",
+  },
+  {
+    icon: PhoneCall,
+    slug: "doctor-on-call",
+    title: "Doctor on Call",
+    desc: "Speak to a doctor over the phone for medical advice and care guidance, 24×7.",
   },
   {
     icon: Siren,
